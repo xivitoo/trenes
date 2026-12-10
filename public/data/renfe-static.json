@@ -1,0 +1,6581 @@
+{
+  "version": "2026.12.1",
+  "generatedAt": "2026-12-09T20:37:23.248Z",
+  "stations": [
+    {
+      "id": "MAD-ATO",
+      "code": "18000",
+      "name": "Madrid-Puerta de Atocha",
+      "nucleo": "Madrid",
+      "lat": 40.4065,
+      "lon": -3.6894,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "MAD-CHA",
+      "code": "17000",
+      "name": "Madrid-Chamartín-Clara Campoamor",
+      "nucleo": "Madrid",
+      "lat": 40.4721,
+      "lon": -3.6824,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "MAD-SOL",
+      "code": "18002",
+      "name": "Sol",
+      "nucleo": "Madrid",
+      "lat": 40.4169,
+      "lon": -3.7035,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-NMI",
+      "code": "17001",
+      "name": "Nuevos Ministerios",
+      "nucleo": "Madrid",
+      "lat": 40.4463,
+      "lon": -3.6922,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-REC",
+      "code": "18001",
+      "name": "Recoletos",
+      "nucleo": "Madrid",
+      "lat": 40.4209,
+      "lon": -3.692,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-PPI",
+      "code": "10000",
+      "name": "Príncipe Pío",
+      "nucleo": "Madrid",
+      "lat": 40.421,
+      "lon": -3.7212,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-EMB",
+      "code": "18003",
+      "name": "Embajadores",
+      "nucleo": "Madrid",
+      "lat": 40.4052,
+      "lon": -3.7024,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-MAL",
+      "code": "18004",
+      "name": "Méndez Álvaro",
+      "nucleo": "Madrid",
+      "lat": 40.3951,
+      "lon": -3.678,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-FDM",
+      "code": "17004",
+      "name": "Fuente de la Mora",
+      "nucleo": "Madrid",
+      "lat": 40.4847,
+      "lon": -3.6631,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-VAL",
+      "code": "17006",
+      "name": "Valdebebas",
+      "nucleo": "Madrid",
+      "lat": 40.4833,
+      "lon": -3.6164,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-AT4",
+      "code": "17008",
+      "name": "Aeropuerto T4",
+      "nucleo": "Madrid",
+      "lat": 40.4918,
+      "lon": -3.5933,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-COS",
+      "code": "70101",
+      "name": "Coslada",
+      "nucleo": "Madrid",
+      "lat": 40.4241,
+      "lon": -3.5612,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-TOR",
+      "code": "70103",
+      "name": "Torrejón de Ardoz",
+      "nucleo": "Madrid",
+      "lat": 40.4535,
+      "lon": -3.4793,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-ALC",
+      "code": "70105",
+      "name": "Alcalá de Henares",
+      "nucleo": "Madrid",
+      "lat": 40.4884,
+      "lon": -3.3679,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-GUA",
+      "code": "70200",
+      "name": "Guadalajara",
+      "nucleo": "Madrid",
+      "lat": 40.6435,
+      "lon": -3.1823,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-VBA",
+      "code": "60100",
+      "name": "Villaverde Bajo",
+      "nucleo": "Madrid",
+      "lat": 40.3516,
+      "lon": -3.6828,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-VALT",
+      "code": "35001",
+      "name": "Villaverde Alto",
+      "nucleo": "Madrid",
+      "lat": 40.3414,
+      "lon": -3.7113,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-GET",
+      "code": "37001",
+      "name": "Getafe Centro",
+      "nucleo": "Madrid",
+      "lat": 40.3095,
+      "lon": -3.7336,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-PAR",
+      "code": "37004",
+      "name": "Parla",
+      "nucleo": "Madrid",
+      "lat": 40.2423,
+      "lon": -3.7709,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-PIN",
+      "code": "60103",
+      "name": "Pinto",
+      "nucleo": "Madrid",
+      "lat": 40.2428,
+      "lon": -3.7024,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-ARA",
+      "code": "60200",
+      "name": "Aranjuez",
+      "nucleo": "Madrid",
+      "lat": 40.0329,
+      "lon": -3.6177,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "MAD-CAN",
+      "code": "17102",
+      "name": "Cantoblanco Universidad",
+      "nucleo": "Madrid",
+      "lat": 40.5441,
+      "lon": -3.701,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-ASR",
+      "code": "17202",
+      "name": "Alcobendas-S.S. de los Reyes",
+      "nucleo": "Madrid",
+      "lat": 40.548,
+      "lon": -3.6334,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-MOS",
+      "code": "35607",
+      "name": "Móstoles-El Soto",
+      "nucleo": "Madrid",
+      "lat": 40.321,
+      "lon": -3.8825,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-ACO",
+      "code": "35605",
+      "name": "Alcorcón",
+      "nucleo": "Madrid",
+      "lat": 40.3502,
+      "lon": -3.8315,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-LEG",
+      "code": "35002",
+      "name": "Leganés",
+      "nucleo": "Madrid",
+      "lat": 40.3282,
+      "lon": -3.7712,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-FUE",
+      "code": "35004",
+      "name": "Fuenlabrada",
+      "nucleo": "Madrid",
+      "lat": 40.2827,
+      "lon": -3.7991,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-HUM",
+      "code": "35006",
+      "name": "Humanes",
+      "nucleo": "Madrid",
+      "lat": 40.2528,
+      "lon": -3.8299,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-POZ",
+      "code": "10004",
+      "name": "Pozuelo",
+      "nucleo": "Madrid",
+      "lat": 40.4485,
+      "lon": -3.8065,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-MAJ",
+      "code": "10006",
+      "name": "Majadahonda",
+      "nucleo": "Madrid",
+      "lat": 40.4648,
+      "lon": -3.8588,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-ROZ",
+      "code": "10100",
+      "name": "Las Rozas",
+      "nucleo": "Madrid",
+      "lat": 40.4912,
+      "lon": -3.8758,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAD-VIL",
+      "code": "10200",
+      "name": "Villalba",
+      "nucleo": "Madrid",
+      "lat": 40.6275,
+      "lon": -4.0079,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "BCN-SAN",
+      "code": "71801",
+      "name": "Barcelona-Sants",
+      "nucleo": "Barcelona",
+      "lat": 41.3792,
+      "lon": 2.1404,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "BCN-CAT",
+      "code": "78805",
+      "name": "Plaça de Catalunya",
+      "nucleo": "Barcelona",
+      "lat": 41.387,
+      "lon": 2.17,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-ARC",
+      "code": "78804",
+      "name": "Arc de Triomf",
+      "nucleo": "Barcelona",
+      "lat": 41.3914,
+      "lon": 2.1806,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-PGR",
+      "code": "71802",
+      "name": "Passeig de Gràcia",
+      "nucleo": "Barcelona",
+      "lat": 41.3921,
+      "lon": 2.1649,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "BCN-CLO",
+      "code": "79004",
+      "name": "El Clot-Aragó",
+      "nucleo": "Barcelona",
+      "lat": 41.409,
+      "lon": 2.1873,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-HOS",
+      "code": "72305",
+      "name": "L'Hospitalet de Llobregat",
+      "nucleo": "Barcelona",
+      "lat": 41.3642,
+      "lon": 2.0991,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-BAD",
+      "code": "79403",
+      "name": "Badalona",
+      "nucleo": "Barcelona",
+      "lat": 41.4487,
+      "lon": 2.2485,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-MAT",
+      "code": "79407",
+      "name": "Mataró",
+      "nucleo": "Barcelona",
+      "lat": 41.5342,
+      "lon": 2.4449,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-PRA",
+      "code": "71705",
+      "name": "El Prat de Llobregat",
+      "nucleo": "Barcelona",
+      "lat": 41.3315,
+      "lon": 2.0897,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-CAS",
+      "code": "71703",
+      "name": "Castelldefels",
+      "nucleo": "Barcelona",
+      "lat": 41.2793,
+      "lon": 1.9794,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-SIT",
+      "code": "71700",
+      "name": "Sitges",
+      "nucleo": "Barcelona",
+      "lat": 41.2389,
+      "lon": 1.8098,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-GRA",
+      "code": "79100",
+      "name": "Granollers Centre",
+      "nucleo": "Barcelona",
+      "lat": 41.5997,
+      "lon": 2.2909,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "BCN-SAB",
+      "code": "78705",
+      "name": "Sabadell Centre",
+      "nucleo": "Barcelona",
+      "lat": 41.5467,
+      "lon": 2.1157,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BCN-TER",
+      "code": "78700",
+      "name": "Terrassa Estació del Nord",
+      "nucleo": "Barcelona",
+      "lat": 41.5687,
+      "lon": 2.0127,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "VLC-NOR",
+      "code": "65000",
+      "name": "València Nord",
+      "nucleo": "Valencia",
+      "lat": 39.4669,
+      "lon": -0.3771,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "VLC-SOR",
+      "code": "03216",
+      "name": "València Joaquín Sorolla",
+      "nucleo": "Valencia",
+      "lat": 39.4602,
+      "lon": -0.3818,
+      "services": [
+        "alta_velocidad",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "VLC-SIL",
+      "code": "64202",
+      "name": "Silla",
+      "nucleo": "Valencia",
+      "lat": 39.3627,
+      "lon": -0.4094,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "VLC-CUL",
+      "code": "69102",
+      "name": "Cullera",
+      "nucleo": "Valencia",
+      "lat": 39.1707,
+      "lon": -0.2597,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "VLC-GAN",
+      "code": "69105",
+      "name": "Gandia",
+      "nucleo": "Valencia",
+      "lat": 38.9675,
+      "lon": -0.1782,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "VLC-ALZ",
+      "code": "64104",
+      "name": "Alzira",
+      "nucleo": "Valencia",
+      "lat": 39.152,
+      "lon": -0.4437,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "VLC-XAT",
+      "code": "64100",
+      "name": "Xàtiva",
+      "nucleo": "Valencia",
+      "lat": 38.9896,
+      "lon": -0.525,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "VLC-SAG",
+      "code": "65006",
+      "name": "Sagunt",
+      "nucleo": "Valencia",
+      "lat": 39.6754,
+      "lon": -0.2738,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "VLC-CAS",
+      "code": "65300",
+      "name": "Castelló de la Plana",
+      "nucleo": "Valencia",
+      "lat": 39.9885,
+      "lon": -0.0528,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SEV-SJU",
+      "code": "51003",
+      "name": "Sevilla-Santa Justa",
+      "nucleo": "Sevilla",
+      "lat": 37.3917,
+      "lon": -5.9752,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SEV-SBE",
+      "code": "51004",
+      "name": "San Bernardo",
+      "nucleo": "Sevilla",
+      "lat": 37.3787,
+      "lon": -5.9787,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SEV-VRO",
+      "code": "51005",
+      "name": "Virgen del Rocío",
+      "nucleo": "Sevilla",
+      "lat": 37.3627,
+      "lon": -5.9776,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SEV-DHE",
+      "code": "51101",
+      "name": "Dos Hermanas",
+      "nucleo": "Sevilla",
+      "lat": 37.2845,
+      "lon": -5.9219,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SEV-UTR",
+      "code": "51103",
+      "name": "Utrera",
+      "nucleo": "Sevilla",
+      "lat": 37.1866,
+      "lon": -5.7867,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "SEV-LOR",
+      "code": "50600",
+      "name": "Lora del Río",
+      "nucleo": "Sevilla",
+      "lat": 37.6584,
+      "lon": -5.524,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SEV-BEN",
+      "code": "40004",
+      "name": "Benacazón",
+      "nucleo": "Sevilla",
+      "lat": 37.3502,
+      "lon": -6.1973,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-CAL",
+      "code": "54517",
+      "name": "Málaga-Centro Alameda",
+      "nucleo": "Málaga",
+      "lat": 36.7166,
+      "lon": -4.4264,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-MZA",
+      "code": "54413",
+      "name": "Málaga-María Zambrano",
+      "nucleo": "Málaga",
+      "lat": 36.7116,
+      "lon": -4.4316,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "MAL-AER",
+      "code": "54506",
+      "name": "Aeropuerto de Málaga",
+      "nucleo": "Málaga",
+      "lat": 36.6774,
+      "lon": -4.4892,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-TOR",
+      "code": "54509",
+      "name": "Torremolinos",
+      "nucleo": "Málaga",
+      "lat": 36.6238,
+      "lon": -4.4998,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-BEN",
+      "code": "54512",
+      "name": "Benalmádena-Arroyo de la Miel",
+      "nucleo": "Málaga",
+      "lat": 36.5988,
+      "lon": -4.5356,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-FUE",
+      "code": "54516",
+      "name": "Fuengirola",
+      "nucleo": "Málaga",
+      "lat": 36.5408,
+      "lon": -4.6242,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "MAL-ALO",
+      "code": "54408",
+      "name": "Álora",
+      "nucleo": "Málaga",
+      "lat": 36.817,
+      "lon": -4.7024,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "CAD-CAD",
+      "code": "51405",
+      "name": "Cádiz",
+      "nucleo": "Cádiz",
+      "lat": 36.5297,
+      "lon": -6.2889,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "CAD-SFB",
+      "code": "51401",
+      "name": "San Fernando-Bahía Sur",
+      "nucleo": "Cádiz",
+      "lat": 36.4671,
+      "lon": -6.2102,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "CAD-PRE",
+      "code": "51303",
+      "name": "Puerto Real",
+      "nucleo": "Cádiz",
+      "lat": 36.5297,
+      "lon": -6.1886,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "CAD-PSM",
+      "code": "51301",
+      "name": "El Puerto de Santa María",
+      "nucleo": "Cádiz",
+      "lat": 36.6027,
+      "lon": -6.2205,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "CAD-JER",
+      "code": "51300",
+      "name": "Jerez de la Frontera",
+      "nucleo": "Cádiz",
+      "lat": 36.6798,
+      "lon": -6.1267,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "AST-GIJ",
+      "code": "15410",
+      "name": "Gijón Sanz Crespo",
+      "nucleo": "Asturias",
+      "lat": 43.5416,
+      "lon": -5.6761,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "AST-OVI",
+      "code": "15211",
+      "name": "Oviedo",
+      "nucleo": "Asturias",
+      "lat": 43.3666,
+      "lon": -5.8548,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "AST-LLA",
+      "code": "15212",
+      "name": "Llamaquique",
+      "nucleo": "Asturias",
+      "lat": 43.3596,
+      "lon": -5.8588,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "AST-PLE",
+      "code": "15205",
+      "name": "Pola de Lena",
+      "nucleo": "Asturias",
+      "lat": 43.1578,
+      "lon": -5.8295,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "AST-AVI",
+      "code": "16403",
+      "name": "Avilés",
+      "nucleo": "Asturias",
+      "lat": 43.5567,
+      "lon": -5.9182,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BIL-ABA",
+      "code": "13200",
+      "name": "Bilbao-Abando Indalecio Prieto",
+      "nucleo": "Bilbao",
+      "lat": 43.2603,
+      "lon": -2.9277,
+      "services": [
+        "cercanias",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "BIL-BAR",
+      "code": "13401",
+      "name": "Barakaldo",
+      "nucleo": "Bilbao",
+      "lat": 43.2966,
+      "lon": -2.9845,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BIL-POR",
+      "code": "13404",
+      "name": "Portugalete",
+      "nucleo": "Bilbao",
+      "lat": 43.321,
+      "lon": -3.0191,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BIL-SAN",
+      "code": "13406",
+      "name": "Santurtzi",
+      "nucleo": "Bilbao",
+      "lat": 43.3304,
+      "lon": -3.0309,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BIL-LLO",
+      "code": "13114",
+      "name": "Llodio",
+      "nucleo": "Bilbao",
+      "lat": 43.1449,
+      "lon": -2.9616,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "BIL-ORD",
+      "code": "13108",
+      "name": "Orduña",
+      "nucleo": "Bilbao",
+      "lat": 42.9964,
+      "lon": -3.0056,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SS-IRU",
+      "code": "11600",
+      "name": "Irun",
+      "nucleo": "San Sebastián",
+      "lat": 43.3396,
+      "lon": -1.7972,
+      "services": [
+        "cercanias",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SS-DON",
+      "code": "11511",
+      "name": "Donostia-San Sebastián",
+      "nucleo": "San Sebastián",
+      "lat": 43.3177,
+      "lon": -1.9767,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SS-HER",
+      "code": "11508",
+      "name": "Hernani",
+      "nucleo": "San Sebastián",
+      "lat": 43.2663,
+      "lon": -1.9707,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SS-TOL",
+      "code": "11504",
+      "name": "Tolosa",
+      "nucleo": "San Sebastián",
+      "lat": 43.1355,
+      "lon": -2.0789,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SS-BRI",
+      "code": "11408",
+      "name": "Brinkola",
+      "nucleo": "San Sebastián",
+      "lat": 43.0211,
+      "lon": -2.3338,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "SDR-SAN",
+      "code": "14223",
+      "name": "Santander",
+      "nucleo": "Santander",
+      "lat": 43.4596,
+      "lon": -3.8099,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SDR-TOR",
+      "code": "14217",
+      "name": "Torrelavega",
+      "nucleo": "Santander",
+      "lat": 43.3392,
+      "lon": -4.0419,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "SDR-REI",
+      "code": "14209",
+      "name": "Reinosa",
+      "nucleo": "Santander",
+      "lat": 42.9986,
+      "lon": -4.1367,
+      "services": [
+        "cercanias",
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "MUR-CAR",
+      "code": "61200",
+      "name": "Murcia del Carmen",
+      "nucleo": "Murcia/Alicante",
+      "lat": 37.9746,
+      "lon": -1.1299,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "MUR-ORI",
+      "code": "62003",
+      "name": "Orihuela-Miguel Hernández",
+      "nucleo": "Murcia/Alicante",
+      "lat": 38.0823,
+      "lon": -0.9467,
+      "services": [
+        "cercanias",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "MUR-ELC",
+      "code": "62006",
+      "name": "Elche Parque",
+      "nucleo": "Murcia/Alicante",
+      "lat": 38.2704,
+      "lon": -0.6967,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "ALC-TER",
+      "code": "60911",
+      "name": "Alicante-Terminal",
+      "nucleo": "Murcia/Alicante",
+      "lat": 38.3446,
+      "lon": -0.495,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "ZAZ-MIR",
+      "code": "70804",
+      "name": "Miraflores",
+      "nucleo": "Zaragoza",
+      "lat": 41.6373,
+      "lon": -0.8705,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "ZAZ-GOY",
+      "code": "70806",
+      "name": "Zaragoza-Goya",
+      "nucleo": "Zaragoza",
+      "lat": 41.6442,
+      "lon": -0.892,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "ZAZ-DEL",
+      "code": "04040",
+      "name": "Zaragoza-Delicias",
+      "nucleo": "Zaragoza",
+      "lat": 41.6587,
+      "lon": -0.9114,
+      "services": [
+        "cercanias",
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "ZAZ-CAS",
+      "code": "70800",
+      "name": "Casetas",
+      "nucleo": "Zaragoza",
+      "lat": 41.7186,
+      "lon": -1.0185,
+      "services": [
+        "cercanias"
+      ]
+    },
+    {
+      "id": "TOL-TOL",
+      "code": "37500",
+      "name": "Toledo",
+      "nucleo": "Corredor",
+      "lat": 39.8623,
+      "lon": -4.0113,
+      "services": [
+        "media_distancia"
+      ]
+    },
+    {
+      "id": "SEG-GUI",
+      "code": "08004",
+      "name": "Segovia-Guiomar",
+      "nucleo": "Corredor",
+      "lat": 40.9102,
+      "lon": -4.0937,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "VLD-CGR",
+      "code": "10600",
+      "name": "Valladolid-Campo Grande",
+      "nucleo": "Corredor",
+      "lat": 41.6416,
+      "lon": -4.7283,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "GIR-GIR",
+      "code": "79300",
+      "name": "Girona",
+      "nucleo": "Corredor",
+      "lat": 41.9793,
+      "lon": 2.817,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "FIG-VIL",
+      "code": "04307",
+      "name": "Figueres-Vilafant",
+      "nucleo": "Corredor",
+      "lat": 42.2647,
+      "lon": 2.9437,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "LLE-PIR",
+      "code": "78400",
+      "name": "Lleida-Pirineus",
+      "nucleo": "Corredor",
+      "lat": 41.6207,
+      "lon": 0.6327,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "TAR-CAM",
+      "code": "04104",
+      "name": "Camp de Tarragona",
+      "nucleo": "Corredor",
+      "lat": 41.1932,
+      "lon": 1.2738,
+      "services": [
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "CIU-REA",
+      "code": "37200",
+      "name": "Ciudad Real",
+      "nucleo": "Corredor",
+      "lat": 38.983,
+      "lon": -3.9114,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "COR-COR",
+      "code": "50500",
+      "name": "Córdoba",
+      "nucleo": "Corredor",
+      "lat": 37.8886,
+      "lon": -4.7897,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "ANT-STA",
+      "code": "02003",
+      "name": "Antequera-Santa Ana",
+      "nucleo": "Corredor",
+      "lat": 37.0414,
+      "lon": -4.6947,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "CUE-FZO",
+      "code": "03208",
+      "name": "Cuenca-Fernando Zóbel",
+      "nucleo": "Corredor",
+      "lat": 40.0439,
+      "lon": -2.1449,
+      "services": [
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "OUR-OUR",
+      "code": "22100",
+      "name": "Ourense",
+      "nucleo": "Corredor",
+      "lat": 42.349,
+      "lon": -7.8712,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "SAN-COM",
+      "code": "31400",
+      "name": "Santiago de Compostela",
+      "nucleo": "Corredor",
+      "lat": 42.8705,
+      "lon": -8.5446,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "COR-ACO",
+      "code": "31412",
+      "name": "A Coruña",
+      "nucleo": "Corredor",
+      "lat": 43.3526,
+      "lon": -8.4095,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "VIG-URZ",
+      "code": "22308",
+      "name": "Vigo-Urzáiz",
+      "nucleo": "Corredor",
+      "lat": 42.2356,
+      "lon": -8.7115,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    },
+    {
+      "id": "BUR-RMA",
+      "code": "11014",
+      "name": "Burgos-Rosa Manzano",
+      "nucleo": "Corredor",
+      "lat": 42.3712,
+      "lon": -3.6626,
+      "services": [
+        "media_distancia",
+        "alta_velocidad"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "MAD-C1",
+      "code": "C-1",
+      "name": "Chamartín – Aeropuerto T4",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Aeropuerto T4",
+      "directionVueltaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "stationsIda": [
+        "MAD-CHA",
+        "MAD-FDM",
+        "MAD-VAL",
+        "MAD-AT4"
+      ],
+      "stationsVuelta": [
+        "MAD-AT4",
+        "MAD-VAL",
+        "MAD-FDM",
+        "MAD-CHA"
+      ],
+      "shapeIda": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.4847,
+          -3.6631
+        ],
+        [
+          40.4833,
+          -3.6164
+        ],
+        [
+          40.4918,
+          -3.5933
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.4918,
+          -3.5933
+        ],
+        [
+          40.4833,
+          -3.6164
+        ],
+        [
+          40.4847,
+          -3.6631
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "avgSpeedKmh": 62
+    },
+    {
+      "id": "MAD-C2",
+      "code": "C-2",
+      "name": "Guadalajara – Alcalá – Atocha – Chamartín",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "directionVueltaLabel": "Guadalajara",
+      "stationsIda": [
+        "MAD-GUA",
+        "MAD-ALC",
+        "MAD-TOR",
+        "MAD-COS",
+        "MAD-ATO",
+        "MAD-REC",
+        "MAD-NMI",
+        "MAD-CHA"
+      ],
+      "stationsVuelta": [
+        "MAD-CHA",
+        "MAD-NMI",
+        "MAD-REC",
+        "MAD-ATO",
+        "MAD-COS",
+        "MAD-TOR",
+        "MAD-ALC",
+        "MAD-GUA"
+      ],
+      "shapeIda": [
+        [
+          40.6435,
+          -3.1823
+        ],
+        [
+          40.4884,
+          -3.3679
+        ],
+        [
+          40.4535,
+          -3.4793
+        ],
+        [
+          40.4241,
+          -3.5612
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4209,
+          -3.692
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4209,
+          -3.692
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4241,
+          -3.5612
+        ],
+        [
+          40.4535,
+          -3.4793
+        ],
+        [
+          40.4884,
+          -3.3679
+        ],
+        [
+          40.6435,
+          -3.1823
+        ]
+      ],
+      "avgSpeedKmh": 68
+    },
+    {
+      "id": "MAD-C3",
+      "code": "C-3",
+      "name": "Aranjuez – Atocha – Sol – Chamartín",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "directionVueltaLabel": "Aranjuez",
+      "stationsIda": [
+        "MAD-ARA",
+        "MAD-PIN",
+        "MAD-VBA",
+        "MAD-ATO",
+        "MAD-SOL",
+        "MAD-NMI",
+        "MAD-CHA"
+      ],
+      "stationsVuelta": [
+        "MAD-CHA",
+        "MAD-NMI",
+        "MAD-SOL",
+        "MAD-ATO",
+        "MAD-VBA",
+        "MAD-PIN",
+        "MAD-ARA"
+      ],
+      "shapeIda": [
+        [
+          40.0329,
+          -3.6177
+        ],
+        [
+          40.2428,
+          -3.7024
+        ],
+        [
+          40.3516,
+          -3.6828
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4169,
+          -3.7035
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4169,
+          -3.7035
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.3516,
+          -3.6828
+        ],
+        [
+          40.2428,
+          -3.7024
+        ],
+        [
+          40.0329,
+          -3.6177
+        ]
+      ],
+      "avgSpeedKmh": 72
+    },
+    {
+      "id": "MAD-C4",
+      "code": "C-4",
+      "name": "Parla – Atocha – Sol – Alcobendas",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Alcobendas-S.S. de los Reyes",
+      "directionVueltaLabel": "Parla",
+      "stationsIda": [
+        "MAD-PAR",
+        "MAD-GET",
+        "MAD-VALT",
+        "MAD-VBA",
+        "MAD-ATO",
+        "MAD-SOL",
+        "MAD-NMI",
+        "MAD-CHA",
+        "MAD-CAN",
+        "MAD-ASR"
+      ],
+      "stationsVuelta": [
+        "MAD-ASR",
+        "MAD-CAN",
+        "MAD-CHA",
+        "MAD-NMI",
+        "MAD-SOL",
+        "MAD-ATO",
+        "MAD-VBA",
+        "MAD-VALT",
+        "MAD-GET",
+        "MAD-PAR"
+      ],
+      "shapeIda": [
+        [
+          40.2423,
+          -3.7709
+        ],
+        [
+          40.3095,
+          -3.7336
+        ],
+        [
+          40.3414,
+          -3.7113
+        ],
+        [
+          40.3516,
+          -3.6828
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4169,
+          -3.7035
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.5441,
+          -3.701
+        ],
+        [
+          40.548,
+          -3.6334
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.548,
+          -3.6334
+        ],
+        [
+          40.5441,
+          -3.701
+        ],
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4169,
+          -3.7035
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.3516,
+          -3.6828
+        ],
+        [
+          40.3414,
+          -3.7113
+        ],
+        [
+          40.3095,
+          -3.7336
+        ],
+        [
+          40.2423,
+          -3.7709
+        ]
+      ],
+      "avgSpeedKmh": 65
+    },
+    {
+      "id": "MAD-C5",
+      "code": "C-5",
+      "name": "Móstoles-El Soto – Atocha – Fuenlabrada – Humanes",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Humanes",
+      "directionVueltaLabel": "Móstoles-El Soto",
+      "stationsIda": [
+        "MAD-MOS",
+        "MAD-ACO",
+        "MAD-EMB",
+        "MAD-ATO",
+        "MAD-MAL",
+        "MAD-VALT",
+        "MAD-LEG",
+        "MAD-FUE",
+        "MAD-HUM"
+      ],
+      "stationsVuelta": [
+        "MAD-HUM",
+        "MAD-FUE",
+        "MAD-LEG",
+        "MAD-VALT",
+        "MAD-MAL",
+        "MAD-ATO",
+        "MAD-EMB",
+        "MAD-ACO",
+        "MAD-MOS"
+      ],
+      "shapeIda": [
+        [
+          40.321,
+          -3.8825
+        ],
+        [
+          40.3502,
+          -3.8315
+        ],
+        [
+          40.4052,
+          -3.7024
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.3951,
+          -3.678
+        ],
+        [
+          40.3414,
+          -3.7113
+        ],
+        [
+          40.3282,
+          -3.7712
+        ],
+        [
+          40.2827,
+          -3.7991
+        ],
+        [
+          40.2528,
+          -3.8299
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.2528,
+          -3.8299
+        ],
+        [
+          40.2827,
+          -3.7991
+        ],
+        [
+          40.3282,
+          -3.7712
+        ],
+        [
+          40.3414,
+          -3.7113
+        ],
+        [
+          40.3951,
+          -3.678
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4052,
+          -3.7024
+        ],
+        [
+          40.3502,
+          -3.8315
+        ],
+        [
+          40.321,
+          -3.8825
+        ]
+      ],
+      "avgSpeedKmh": 58
+    },
+    {
+      "id": "MAD-C10",
+      "code": "C-10",
+      "name": "Villalba – Príncipe Pío – Atocha – Chamartín",
+      "service": "cercanias",
+      "nucleo": "Madrid",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "directionVueltaLabel": "Villalba",
+      "stationsIda": [
+        "MAD-VIL",
+        "MAD-ROZ",
+        "MAD-MAJ",
+        "MAD-POZ",
+        "MAD-PPI",
+        "MAD-MAL",
+        "MAD-ATO",
+        "MAD-REC",
+        "MAD-NMI",
+        "MAD-CHA"
+      ],
+      "stationsVuelta": [
+        "MAD-CHA",
+        "MAD-NMI",
+        "MAD-REC",
+        "MAD-ATO",
+        "MAD-MAL",
+        "MAD-PPI",
+        "MAD-POZ",
+        "MAD-MAJ",
+        "MAD-ROZ",
+        "MAD-VIL"
+      ],
+      "shapeIda": [
+        [
+          40.6275,
+          -4.0079
+        ],
+        [
+          40.4912,
+          -3.8758
+        ],
+        [
+          40.4648,
+          -3.8588
+        ],
+        [
+          40.4485,
+          -3.8065
+        ],
+        [
+          40.421,
+          -3.7212
+        ],
+        [
+          40.3951,
+          -3.678
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.4209,
+          -3.692
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.4463,
+          -3.6922
+        ],
+        [
+          40.4209,
+          -3.692
+        ],
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          40.3951,
+          -3.678
+        ],
+        [
+          40.421,
+          -3.7212
+        ],
+        [
+          40.4485,
+          -3.8065
+        ],
+        [
+          40.4648,
+          -3.8588
+        ],
+        [
+          40.4912,
+          -3.8758
+        ],
+        [
+          40.6275,
+          -4.0079
+        ]
+      ],
+      "avgSpeedKmh": 64
+    },
+    {
+      "id": "BCN-R1",
+      "code": "R1",
+      "name": "L'Hospitalet – Sants – Catalunya – Mataró",
+      "service": "cercanias",
+      "nucleo": "Barcelona",
+      "operator": "Rodalies de Catalunya",
+      "directionIdaLabel": "Mataró",
+      "directionVueltaLabel": "L'Hospitalet de Llobregat",
+      "stationsIda": [
+        "BCN-HOS",
+        "BCN-SAN",
+        "BCN-CAT",
+        "BCN-ARC",
+        "BCN-CLO",
+        "BCN-BAD",
+        "BCN-MAT"
+      ],
+      "stationsVuelta": [
+        "BCN-MAT",
+        "BCN-BAD",
+        "BCN-CLO",
+        "BCN-ARC",
+        "BCN-CAT",
+        "BCN-SAN",
+        "BCN-HOS"
+      ],
+      "shapeIda": [
+        [
+          41.3642,
+          2.0991
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.387,
+          2.17
+        ],
+        [
+          41.3914,
+          2.1806
+        ],
+        [
+          41.409,
+          2.1873
+        ],
+        [
+          41.4487,
+          2.2485
+        ],
+        [
+          41.5342,
+          2.4449
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.5342,
+          2.4449
+        ],
+        [
+          41.4487,
+          2.2485
+        ],
+        [
+          41.409,
+          2.1873
+        ],
+        [
+          41.3914,
+          2.1806
+        ],
+        [
+          41.387,
+          2.17
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.3642,
+          2.0991
+        ]
+      ],
+      "avgSpeedKmh": 56
+    },
+    {
+      "id": "BCN-R2",
+      "code": "R2",
+      "name": "Sitges – Castelldefels – Sants – Granollers",
+      "service": "cercanias",
+      "nucleo": "Barcelona",
+      "operator": "Rodalies de Catalunya",
+      "directionIdaLabel": "Granollers Centre",
+      "directionVueltaLabel": "Sitges",
+      "stationsIda": [
+        "BCN-SIT",
+        "BCN-CAS",
+        "BCN-PRA",
+        "BCN-SAN",
+        "BCN-PGR",
+        "BCN-CLO",
+        "BCN-GRA"
+      ],
+      "stationsVuelta": [
+        "BCN-GRA",
+        "BCN-CLO",
+        "BCN-PGR",
+        "BCN-SAN",
+        "BCN-PRA",
+        "BCN-CAS",
+        "BCN-SIT"
+      ],
+      "shapeIda": [
+        [
+          41.2389,
+          1.8098
+        ],
+        [
+          41.2793,
+          1.9794
+        ],
+        [
+          41.3315,
+          2.0897
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.3921,
+          2.1649
+        ],
+        [
+          41.409,
+          2.1873
+        ],
+        [
+          41.5997,
+          2.2909
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.5997,
+          2.2909
+        ],
+        [
+          41.409,
+          2.1873
+        ],
+        [
+          41.3921,
+          2.1649
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.3315,
+          2.0897
+        ],
+        [
+          41.2793,
+          1.9794
+        ],
+        [
+          41.2389,
+          1.8098
+        ]
+      ],
+      "avgSpeedKmh": 64
+    },
+    {
+      "id": "BCN-R4",
+      "code": "R4",
+      "name": "L'Hospitalet – Sants – Catalunya – Sabadell – Terrassa",
+      "service": "cercanias",
+      "nucleo": "Barcelona",
+      "operator": "Rodalies de Catalunya",
+      "directionIdaLabel": "Terrassa Estació del Nord",
+      "directionVueltaLabel": "L'Hospitalet de Llobregat",
+      "stationsIda": [
+        "BCN-HOS",
+        "BCN-SAN",
+        "BCN-CAT",
+        "BCN-ARC",
+        "BCN-SAB",
+        "BCN-TER"
+      ],
+      "stationsVuelta": [
+        "BCN-TER",
+        "BCN-SAB",
+        "BCN-ARC",
+        "BCN-CAT",
+        "BCN-SAN",
+        "BCN-HOS"
+      ],
+      "shapeIda": [
+        [
+          41.3642,
+          2.0991
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.387,
+          2.17
+        ],
+        [
+          41.3914,
+          2.1806
+        ],
+        [
+          41.5467,
+          2.1157
+        ],
+        [
+          41.5687,
+          2.0127
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.5687,
+          2.0127
+        ],
+        [
+          41.5467,
+          2.1157
+        ],
+        [
+          41.3914,
+          2.1806
+        ],
+        [
+          41.387,
+          2.17
+        ],
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.3642,
+          2.0991
+        ]
+      ],
+      "avgSpeedKmh": 58
+    },
+    {
+      "id": "VLC-C1",
+      "code": "C-1",
+      "name": "València Nord – Cullera – Gandia",
+      "service": "cercanias",
+      "nucleo": "Valencia",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Gandia",
+      "directionVueltaLabel": "València Nord",
+      "stationsIda": [
+        "VLC-NOR",
+        "VLC-SIL",
+        "VLC-CUL",
+        "VLC-GAN"
+      ],
+      "stationsVuelta": [
+        "VLC-GAN",
+        "VLC-CUL",
+        "VLC-SIL",
+        "VLC-NOR"
+      ],
+      "shapeIda": [
+        [
+          39.4669,
+          -0.3771
+        ],
+        [
+          39.3627,
+          -0.4094
+        ],
+        [
+          39.1707,
+          -0.2597
+        ],
+        [
+          38.9675,
+          -0.1782
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          38.9675,
+          -0.1782
+        ],
+        [
+          39.1707,
+          -0.2597
+        ],
+        [
+          39.3627,
+          -0.4094
+        ],
+        [
+          39.4669,
+          -0.3771
+        ]
+      ],
+      "avgSpeedKmh": 68
+    },
+    {
+      "id": "VLC-C2",
+      "code": "C-2",
+      "name": "València Nord – Alzira – Xàtiva",
+      "service": "cercanias",
+      "nucleo": "Valencia",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Xàtiva",
+      "directionVueltaLabel": "València Nord",
+      "stationsIda": [
+        "VLC-NOR",
+        "VLC-SIL",
+        "VLC-ALZ",
+        "VLC-XAT"
+      ],
+      "stationsVuelta": [
+        "VLC-XAT",
+        "VLC-ALZ",
+        "VLC-SIL",
+        "VLC-NOR"
+      ],
+      "shapeIda": [
+        [
+          39.4669,
+          -0.3771
+        ],
+        [
+          39.3627,
+          -0.4094
+        ],
+        [
+          39.152,
+          -0.4437
+        ],
+        [
+          38.9896,
+          -0.525
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          38.9896,
+          -0.525
+        ],
+        [
+          39.152,
+          -0.4437
+        ],
+        [
+          39.3627,
+          -0.4094
+        ],
+        [
+          39.4669,
+          -0.3771
+        ]
+      ],
+      "avgSpeedKmh": 66
+    },
+    {
+      "id": "VLC-C6",
+      "code": "C-6",
+      "name": "València Nord – Sagunt – Castelló",
+      "service": "cercanias",
+      "nucleo": "Valencia",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Castelló de la Plana",
+      "directionVueltaLabel": "València Nord",
+      "stationsIda": [
+        "VLC-NOR",
+        "VLC-SAG",
+        "VLC-CAS"
+      ],
+      "stationsVuelta": [
+        "VLC-CAS",
+        "VLC-SAG",
+        "VLC-NOR"
+      ],
+      "shapeIda": [
+        [
+          39.4669,
+          -0.3771
+        ],
+        [
+          39.6754,
+          -0.2738
+        ],
+        [
+          39.9885,
+          -0.0528
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          39.9885,
+          -0.0528
+        ],
+        [
+          39.6754,
+          -0.2738
+        ],
+        [
+          39.4669,
+          -0.3771
+        ]
+      ],
+      "avgSpeedKmh": 72
+    },
+    {
+      "id": "SEV-C1",
+      "code": "C-1",
+      "name": "Lora del Río – Santa Justa – Utrera",
+      "service": "cercanias",
+      "nucleo": "Sevilla",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Utrera",
+      "directionVueltaLabel": "Lora del Río",
+      "stationsIda": [
+        "SEV-LOR",
+        "SEV-SJU",
+        "SEV-SBE",
+        "SEV-VRO",
+        "SEV-DHE",
+        "SEV-UTR"
+      ],
+      "stationsVuelta": [
+        "SEV-UTR",
+        "SEV-DHE",
+        "SEV-VRO",
+        "SEV-SBE",
+        "SEV-SJU",
+        "SEV-LOR"
+      ],
+      "shapeIda": [
+        [
+          37.6584,
+          -5.524
+        ],
+        [
+          37.3917,
+          -5.9752
+        ],
+        [
+          37.3787,
+          -5.9787
+        ],
+        [
+          37.3627,
+          -5.9776
+        ],
+        [
+          37.2845,
+          -5.9219
+        ],
+        [
+          37.1866,
+          -5.7867
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          37.1866,
+          -5.7867
+        ],
+        [
+          37.2845,
+          -5.9219
+        ],
+        [
+          37.3627,
+          -5.9776
+        ],
+        [
+          37.3787,
+          -5.9787
+        ],
+        [
+          37.3917,
+          -5.9752
+        ],
+        [
+          37.6584,
+          -5.524
+        ]
+      ],
+      "avgSpeedKmh": 65
+    },
+    {
+      "id": "SEV-C5",
+      "code": "C-5",
+      "name": "Sevilla Santa Justa – Benacazón",
+      "service": "cercanias",
+      "nucleo": "Sevilla",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Benacazón",
+      "directionVueltaLabel": "Sevilla-Santa Justa",
+      "stationsIda": [
+        "SEV-SJU",
+        "SEV-BEN"
+      ],
+      "stationsVuelta": [
+        "SEV-BEN",
+        "SEV-SJU"
+      ],
+      "shapeIda": [
+        [
+          37.3917,
+          -5.9752
+        ],
+        [
+          37.3502,
+          -6.1973
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          37.3502,
+          -6.1973
+        ],
+        [
+          37.3917,
+          -5.9752
+        ]
+      ],
+      "avgSpeedKmh": 54
+    },
+    {
+      "id": "MAL-C1",
+      "code": "C-1",
+      "name": "Málaga Centro – Aeropuerto – Fuengirola",
+      "service": "cercanias",
+      "nucleo": "Málaga",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Fuengirola",
+      "directionVueltaLabel": "Málaga-Centro Alameda",
+      "stationsIda": [
+        "MAL-CAL",
+        "MAL-MZA",
+        "MAL-AER",
+        "MAL-TOR",
+        "MAL-BEN",
+        "MAL-FUE"
+      ],
+      "stationsVuelta": [
+        "MAL-FUE",
+        "MAL-BEN",
+        "MAL-TOR",
+        "MAL-AER",
+        "MAL-MZA",
+        "MAL-CAL"
+      ],
+      "shapeIda": [
+        [
+          36.7166,
+          -4.4264
+        ],
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          36.6774,
+          -4.4892
+        ],
+        [
+          36.6238,
+          -4.4998
+        ],
+        [
+          36.5988,
+          -4.5356
+        ],
+        [
+          36.5408,
+          -4.6242
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          36.5408,
+          -4.6242
+        ],
+        [
+          36.5988,
+          -4.5356
+        ],
+        [
+          36.6238,
+          -4.4998
+        ],
+        [
+          36.6774,
+          -4.4892
+        ],
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          36.7166,
+          -4.4264
+        ]
+      ],
+      "avgSpeedKmh": 52
+    },
+    {
+      "id": "MAL-C2",
+      "code": "C-2",
+      "name": "Málaga Centro – Álora",
+      "service": "cercanias",
+      "nucleo": "Málaga",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Álora",
+      "directionVueltaLabel": "Málaga-Centro Alameda",
+      "stationsIda": [
+        "MAL-CAL",
+        "MAL-MZA",
+        "MAL-ALO"
+      ],
+      "stationsVuelta": [
+        "MAL-ALO",
+        "MAL-MZA",
+        "MAL-CAL"
+      ],
+      "shapeIda": [
+        [
+          36.7166,
+          -4.4264
+        ],
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          36.817,
+          -4.7024
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          36.817,
+          -4.7024
+        ],
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          36.7166,
+          -4.4264
+        ]
+      ],
+      "avgSpeedKmh": 60
+    },
+    {
+      "id": "CAD-C1",
+      "code": "C-1",
+      "name": "Cádiz – San Fernando – El Puerto – Jerez",
+      "service": "cercanias",
+      "nucleo": "Cádiz",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Jerez de la Frontera",
+      "directionVueltaLabel": "Cádiz",
+      "stationsIda": [
+        "CAD-CAD",
+        "CAD-SFB",
+        "CAD-PRE",
+        "CAD-PSM",
+        "CAD-JER"
+      ],
+      "stationsVuelta": [
+        "CAD-JER",
+        "CAD-PSM",
+        "CAD-PRE",
+        "CAD-SFB",
+        "CAD-CAD"
+      ],
+      "shapeIda": [
+        [
+          36.5297,
+          -6.2889
+        ],
+        [
+          36.4671,
+          -6.2102
+        ],
+        [
+          36.5297,
+          -6.1886
+        ],
+        [
+          36.6027,
+          -6.2205
+        ],
+        [
+          36.6798,
+          -6.1267
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          36.6798,
+          -6.1267
+        ],
+        [
+          36.6027,
+          -6.2205
+        ],
+        [
+          36.5297,
+          -6.1886
+        ],
+        [
+          36.4671,
+          -6.2102
+        ],
+        [
+          36.5297,
+          -6.2889
+        ]
+      ],
+      "avgSpeedKmh": 64
+    },
+    {
+      "id": "AST-C1",
+      "code": "C-1",
+      "name": "Gijón – Oviedo – Pola de Lena",
+      "service": "cercanias",
+      "nucleo": "Asturias",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Pola de Lena",
+      "directionVueltaLabel": "Gijón Sanz Crespo",
+      "stationsIda": [
+        "AST-GIJ",
+        "AST-OVI",
+        "AST-LLA",
+        "AST-PLE"
+      ],
+      "stationsVuelta": [
+        "AST-PLE",
+        "AST-LLA",
+        "AST-OVI",
+        "AST-GIJ"
+      ],
+      "shapeIda": [
+        [
+          43.5416,
+          -5.6761
+        ],
+        [
+          43.3666,
+          -5.8548
+        ],
+        [
+          43.3596,
+          -5.8588
+        ],
+        [
+          43.1578,
+          -5.8295
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.1578,
+          -5.8295
+        ],
+        [
+          43.3596,
+          -5.8588
+        ],
+        [
+          43.3666,
+          -5.8548
+        ],
+        [
+          43.5416,
+          -5.6761
+        ]
+      ],
+      "avgSpeedKmh": 58
+    },
+    {
+      "id": "AST-C3",
+      "code": "C-3",
+      "name": "Llamaquique – Oviedo – Avilés",
+      "service": "cercanias",
+      "nucleo": "Asturias",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Avilés",
+      "directionVueltaLabel": "Llamaquique",
+      "stationsIda": [
+        "AST-LLA",
+        "AST-OVI",
+        "AST-AVI"
+      ],
+      "stationsVuelta": [
+        "AST-AVI",
+        "AST-OVI",
+        "AST-LLA"
+      ],
+      "shapeIda": [
+        [
+          43.3596,
+          -5.8588
+        ],
+        [
+          43.3666,
+          -5.8548
+        ],
+        [
+          43.5567,
+          -5.9182
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.5567,
+          -5.9182
+        ],
+        [
+          43.3666,
+          -5.8548
+        ],
+        [
+          43.3596,
+          -5.8588
+        ]
+      ],
+      "avgSpeedKmh": 55
+    },
+    {
+      "id": "BIL-C1",
+      "code": "C-1",
+      "name": "Bilbao Abando – Barakaldo – Santurtzi",
+      "service": "cercanias",
+      "nucleo": "Bilbao",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Santurtzi",
+      "directionVueltaLabel": "Bilbao-Abando Indalecio Prieto",
+      "stationsIda": [
+        "BIL-ABA",
+        "BIL-BAR",
+        "BIL-POR",
+        "BIL-SAN"
+      ],
+      "stationsVuelta": [
+        "BIL-SAN",
+        "BIL-POR",
+        "BIL-BAR",
+        "BIL-ABA"
+      ],
+      "shapeIda": [
+        [
+          43.2603,
+          -2.9277
+        ],
+        [
+          43.2966,
+          -2.9845
+        ],
+        [
+          43.321,
+          -3.0191
+        ],
+        [
+          43.3304,
+          -3.0309
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.3304,
+          -3.0309
+        ],
+        [
+          43.321,
+          -3.0191
+        ],
+        [
+          43.2966,
+          -2.9845
+        ],
+        [
+          43.2603,
+          -2.9277
+        ]
+      ],
+      "avgSpeedKmh": 48
+    },
+    {
+      "id": "BIL-C3",
+      "code": "C-3",
+      "name": "Bilbao Abando – Llodio – Orduña",
+      "service": "cercanias",
+      "nucleo": "Bilbao",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Orduña",
+      "directionVueltaLabel": "Bilbao-Abando Indalecio Prieto",
+      "stationsIda": [
+        "BIL-ABA",
+        "BIL-LLO",
+        "BIL-ORD"
+      ],
+      "stationsVuelta": [
+        "BIL-ORD",
+        "BIL-LLO",
+        "BIL-ABA"
+      ],
+      "shapeIda": [
+        [
+          43.2603,
+          -2.9277
+        ],
+        [
+          43.1449,
+          -2.9616
+        ],
+        [
+          42.9964,
+          -3.0056
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          42.9964,
+          -3.0056
+        ],
+        [
+          43.1449,
+          -2.9616
+        ],
+        [
+          43.2603,
+          -2.9277
+        ]
+      ],
+      "avgSpeedKmh": 58
+    },
+    {
+      "id": "SS-C1",
+      "code": "C-1",
+      "name": "Irun – Donostia – Tolosa – Brinkola",
+      "service": "cercanias",
+      "nucleo": "San Sebastián",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Brinkola",
+      "directionVueltaLabel": "Irun",
+      "stationsIda": [
+        "SS-IRU",
+        "SS-DON",
+        "SS-HER",
+        "SS-TOL",
+        "SS-BRI"
+      ],
+      "stationsVuelta": [
+        "SS-BRI",
+        "SS-TOL",
+        "SS-HER",
+        "SS-DON",
+        "SS-IRU"
+      ],
+      "shapeIda": [
+        [
+          43.3396,
+          -1.7972
+        ],
+        [
+          43.3177,
+          -1.9767
+        ],
+        [
+          43.2663,
+          -1.9707
+        ],
+        [
+          43.1355,
+          -2.0789
+        ],
+        [
+          43.0211,
+          -2.3338
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.0211,
+          -2.3338
+        ],
+        [
+          43.1355,
+          -2.0789
+        ],
+        [
+          43.2663,
+          -1.9707
+        ],
+        [
+          43.3177,
+          -1.9767
+        ],
+        [
+          43.3396,
+          -1.7972
+        ]
+      ],
+      "avgSpeedKmh": 56
+    },
+    {
+      "id": "SDR-C1",
+      "code": "C-1",
+      "name": "Santander – Torrelavega – Reinosa",
+      "service": "cercanias",
+      "nucleo": "Santander",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Reinosa",
+      "directionVueltaLabel": "Santander",
+      "stationsIda": [
+        "SDR-SAN",
+        "SDR-TOR",
+        "SDR-REI"
+      ],
+      "stationsVuelta": [
+        "SDR-REI",
+        "SDR-TOR",
+        "SDR-SAN"
+      ],
+      "shapeIda": [
+        [
+          43.4596,
+          -3.8099
+        ],
+        [
+          43.3392,
+          -4.0419
+        ],
+        [
+          42.9986,
+          -4.1367
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          42.9986,
+          -4.1367
+        ],
+        [
+          43.3392,
+          -4.0419
+        ],
+        [
+          43.4596,
+          -3.8099
+        ]
+      ],
+      "avgSpeedKmh": 62
+    },
+    {
+      "id": "MUR-C1",
+      "code": "C-1",
+      "name": "Murcia del Carmen – Orihuela – Elche – Alicante",
+      "service": "cercanias",
+      "nucleo": "Murcia/Alicante",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Alicante-Terminal",
+      "directionVueltaLabel": "Murcia del Carmen",
+      "stationsIda": [
+        "MUR-CAR",
+        "MUR-ORI",
+        "MUR-ELC",
+        "ALC-TER"
+      ],
+      "stationsVuelta": [
+        "ALC-TER",
+        "MUR-ELC",
+        "MUR-ORI",
+        "MUR-CAR"
+      ],
+      "shapeIda": [
+        [
+          37.9746,
+          -1.1299
+        ],
+        [
+          38.0823,
+          -0.9467
+        ],
+        [
+          38.2704,
+          -0.6967
+        ],
+        [
+          38.3446,
+          -0.495
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          38.3446,
+          -0.495
+        ],
+        [
+          38.2704,
+          -0.6967
+        ],
+        [
+          38.0823,
+          -0.9467
+        ],
+        [
+          37.9746,
+          -1.1299
+        ]
+      ],
+      "avgSpeedKmh": 66
+    },
+    {
+      "id": "ZAZ-C1",
+      "code": "C-1",
+      "name": "Miraflores – Goya – Delicias – Casetas",
+      "service": "cercanias",
+      "nucleo": "Zaragoza",
+      "operator": "Renfe Cercanías",
+      "directionIdaLabel": "Casetas",
+      "directionVueltaLabel": "Miraflores",
+      "stationsIda": [
+        "ZAZ-MIR",
+        "ZAZ-GOY",
+        "ZAZ-DEL",
+        "ZAZ-CAS"
+      ],
+      "stationsVuelta": [
+        "ZAZ-CAS",
+        "ZAZ-DEL",
+        "ZAZ-GOY",
+        "ZAZ-MIR"
+      ],
+      "shapeIda": [
+        [
+          41.6373,
+          -0.8705
+        ],
+        [
+          41.6442,
+          -0.892
+        ],
+        [
+          41.6587,
+          -0.9114
+        ],
+        [
+          41.7186,
+          -1.0185
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.7186,
+          -1.0185
+        ],
+        [
+          41.6587,
+          -0.9114
+        ],
+        [
+          41.6442,
+          -0.892
+        ],
+        [
+          41.6373,
+          -0.8705
+        ]
+      ],
+      "avgSpeedKmh": 55
+    },
+    {
+      "id": "MD-MAD-TOL",
+      "code": "AVANT",
+      "name": "Madrid Atocha – Toledo",
+      "service": "media_distancia",
+      "nucleo": "Corredor",
+      "operator": "Renfe Avant",
+      "directionIdaLabel": "Toledo",
+      "directionVueltaLabel": "Madrid-Puerta de Atocha",
+      "stationsIda": [
+        "MAD-ATO",
+        "TOL-TOL"
+      ],
+      "stationsVuelta": [
+        "TOL-TOL",
+        "MAD-ATO"
+      ],
+      "shapeIda": [
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          39.8623,
+          -4.0113
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          39.8623,
+          -4.0113
+        ],
+        [
+          40.4065,
+          -3.6894
+        ]
+      ],
+      "avgSpeedKmh": 165
+    },
+    {
+      "id": "MD-MAD-VLD",
+      "code": "AVANT",
+      "name": "Madrid Chamartín – Segovia – Valladolid",
+      "service": "media_distancia",
+      "nucleo": "Corredor",
+      "operator": "Renfe Avant",
+      "directionIdaLabel": "Valladolid-Campo Grande",
+      "directionVueltaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "stationsIda": [
+        "MAD-CHA",
+        "SEG-GUI",
+        "VLD-CGR"
+      ],
+      "stationsVuelta": [
+        "VLD-CGR",
+        "SEG-GUI",
+        "MAD-CHA"
+      ],
+      "shapeIda": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.9102,
+          -4.0937
+        ],
+        [
+          41.6416,
+          -4.7283
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.6416,
+          -4.7283
+        ],
+        [
+          40.9102,
+          -4.0937
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "avgSpeedKmh": 195
+    },
+    {
+      "id": "MD-BCN-FIG",
+      "code": "MD",
+      "name": "Barcelona Sants – Girona – Figueres",
+      "service": "media_distancia",
+      "nucleo": "Corredor",
+      "operator": "Renfe Media Distancia",
+      "directionIdaLabel": "Figueres-Vilafant",
+      "directionVueltaLabel": "Barcelona-Sants",
+      "stationsIda": [
+        "BCN-SAN",
+        "BCN-PGR",
+        "BCN-GRA",
+        "GIR-GIR",
+        "FIG-VIL"
+      ],
+      "stationsVuelta": [
+        "FIG-VIL",
+        "GIR-GIR",
+        "BCN-GRA",
+        "BCN-PGR",
+        "BCN-SAN"
+      ],
+      "shapeIda": [
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.3921,
+          2.1649
+        ],
+        [
+          41.5997,
+          2.2909
+        ],
+        [
+          41.9793,
+          2.817
+        ],
+        [
+          42.2647,
+          2.9437
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          42.2647,
+          2.9437
+        ],
+        [
+          41.9793,
+          2.817
+        ],
+        [
+          41.5997,
+          2.2909
+        ],
+        [
+          41.3921,
+          2.1649
+        ],
+        [
+          41.3792,
+          2.1404
+        ]
+      ],
+      "avgSpeedKmh": 110
+    },
+    {
+      "id": "MD-SEV-MAL",
+      "code": "AVANT",
+      "name": "Sevilla – Córdoba – Antequera – Málaga",
+      "service": "media_distancia",
+      "nucleo": "Corredor",
+      "operator": "Renfe Avant",
+      "directionIdaLabel": "Málaga-María Zambrano",
+      "directionVueltaLabel": "Sevilla-Santa Justa",
+      "stationsIda": [
+        "SEV-SJU",
+        "COR-COR",
+        "ANT-STA",
+        "MAL-MZA"
+      ],
+      "stationsVuelta": [
+        "MAL-MZA",
+        "ANT-STA",
+        "COR-COR",
+        "SEV-SJU"
+      ],
+      "shapeIda": [
+        [
+          37.3917,
+          -5.9752
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          37.0414,
+          -4.6947
+        ],
+        [
+          36.7116,
+          -4.4316
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          37.0414,
+          -4.6947
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          37.3917,
+          -5.9752
+        ]
+      ],
+      "avgSpeedKmh": 175
+    },
+    {
+      "id": "MD-GAL-ATL",
+      "code": "MD",
+      "name": "A Coruña – Santiago – Vigo",
+      "service": "media_distancia",
+      "nucleo": "Corredor",
+      "operator": "Renfe Media Distancia",
+      "directionIdaLabel": "Vigo-Urzáiz",
+      "directionVueltaLabel": "A Coruña",
+      "stationsIda": [
+        "COR-ACO",
+        "SAN-COM",
+        "VIG-URZ"
+      ],
+      "stationsVuelta": [
+        "VIG-URZ",
+        "SAN-COM",
+        "COR-ACO"
+      ],
+      "shapeIda": [
+        [
+          43.3526,
+          -8.4095
+        ],
+        [
+          42.8705,
+          -8.5446
+        ],
+        [
+          42.2356,
+          -8.7115
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          42.2356,
+          -8.7115
+        ],
+        [
+          42.8705,
+          -8.5446
+        ],
+        [
+          43.3526,
+          -8.4095
+        ]
+      ],
+      "avgSpeedKmh": 125
+    },
+    {
+      "id": "AVE-MAD-BCN",
+      "code": "AVE",
+      "name": "Madrid Atocha – Zaragoza – Lleida – Barcelona Sants",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe AVE / Avlo",
+      "directionIdaLabel": "Barcelona-Sants",
+      "directionVueltaLabel": "Madrid-Puerta de Atocha",
+      "stationsIda": [
+        "MAD-ATO",
+        "ZAZ-DEL",
+        "LLE-PIR",
+        "TAR-CAM",
+        "BCN-SAN"
+      ],
+      "stationsVuelta": [
+        "BCN-SAN",
+        "TAR-CAM",
+        "LLE-PIR",
+        "ZAZ-DEL",
+        "MAD-ATO"
+      ],
+      "shapeIda": [
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          41.6587,
+          -0.9114
+        ],
+        [
+          41.6207,
+          0.6327
+        ],
+        [
+          41.1932,
+          1.2738
+        ],
+        [
+          41.3792,
+          2.1404
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.1932,
+          1.2738
+        ],
+        [
+          41.6207,
+          0.6327
+        ],
+        [
+          41.6587,
+          -0.9114
+        ],
+        [
+          40.4065,
+          -3.6894
+        ]
+      ],
+      "avgSpeedKmh": 255
+    },
+    {
+      "id": "AVE-MAD-SEV",
+      "code": "AVE",
+      "name": "Madrid Atocha – Ciudad Real – Córdoba – Sevilla",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe AVE",
+      "directionIdaLabel": "Sevilla-Santa Justa",
+      "directionVueltaLabel": "Madrid-Puerta de Atocha",
+      "stationsIda": [
+        "MAD-ATO",
+        "CIU-REA",
+        "COR-COR",
+        "SEV-SJU"
+      ],
+      "stationsVuelta": [
+        "SEV-SJU",
+        "COR-COR",
+        "CIU-REA",
+        "MAD-ATO"
+      ],
+      "shapeIda": [
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          38.983,
+          -3.9114
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          37.3917,
+          -5.9752
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          37.3917,
+          -5.9752
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          38.983,
+          -3.9114
+        ],
+        [
+          40.4065,
+          -3.6894
+        ]
+      ],
+      "avgSpeedKmh": 240
+    },
+    {
+      "id": "AVE-MAD-VAL",
+      "code": "AVE",
+      "name": "Madrid Chamartín – Cuenca – València Joaquín Sorolla",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe AVE / Avlo",
+      "directionIdaLabel": "València Joaquín Sorolla",
+      "directionVueltaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "stationsIda": [
+        "MAD-CHA",
+        "CUE-FZO",
+        "VLC-SOR"
+      ],
+      "stationsVuelta": [
+        "VLC-SOR",
+        "CUE-FZO",
+        "MAD-CHA"
+      ],
+      "shapeIda": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.0439,
+          -2.1449
+        ],
+        [
+          39.4602,
+          -0.3818
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          39.4602,
+          -0.3818
+        ],
+        [
+          40.0439,
+          -2.1449
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "avgSpeedKmh": 245
+    },
+    {
+      "id": "AVE-MAD-MAL",
+      "code": "AVE",
+      "name": "Madrid Atocha – Córdoba – Antequera – Málaga",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe AVE",
+      "directionIdaLabel": "Málaga-María Zambrano",
+      "directionVueltaLabel": "Madrid-Puerta de Atocha",
+      "stationsIda": [
+        "MAD-ATO",
+        "COR-COR",
+        "ANT-STA",
+        "MAL-MZA"
+      ],
+      "stationsVuelta": [
+        "MAL-MZA",
+        "ANT-STA",
+        "COR-COR",
+        "MAD-ATO"
+      ],
+      "shapeIda": [
+        [
+          40.4065,
+          -3.6894
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          37.0414,
+          -4.6947
+        ],
+        [
+          36.7116,
+          -4.4316
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          36.7116,
+          -4.4316
+        ],
+        [
+          37.0414,
+          -4.6947
+        ],
+        [
+          37.8886,
+          -4.7897
+        ],
+        [
+          40.4065,
+          -3.6894
+        ]
+      ],
+      "avgSpeedKmh": 235
+    },
+    {
+      "id": "EUR-BCN-ALI",
+      "code": "EUROMED",
+      "name": "Barcelona – Castelló – València – Alicante",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe Euromed",
+      "directionIdaLabel": "Alicante-Terminal",
+      "directionVueltaLabel": "Barcelona-Sants",
+      "stationsIda": [
+        "BCN-SAN",
+        "TAR-CAM",
+        "VLC-CAS",
+        "VLC-SOR",
+        "ALC-TER"
+      ],
+      "stationsVuelta": [
+        "ALC-TER",
+        "VLC-SOR",
+        "VLC-CAS",
+        "TAR-CAM",
+        "BCN-SAN"
+      ],
+      "shapeIda": [
+        [
+          41.3792,
+          2.1404
+        ],
+        [
+          41.1932,
+          1.2738
+        ],
+        [
+          39.9885,
+          -0.0528
+        ],
+        [
+          39.4602,
+          -0.3818
+        ],
+        [
+          38.3446,
+          -0.495
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          38.3446,
+          -0.495
+        ],
+        [
+          39.4602,
+          -0.3818
+        ],
+        [
+          39.9885,
+          -0.0528
+        ],
+        [
+          41.1932,
+          1.2738
+        ],
+        [
+          41.3792,
+          2.1404
+        ]
+      ],
+      "avgSpeedKmh": 155
+    },
+    {
+      "id": "ALV-MAD-GAL",
+      "code": "ALVIA",
+      "name": "Madrid Chamartín – Ourense – Santiago – A Coruña",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe Alvia",
+      "directionIdaLabel": "A Coruña",
+      "directionVueltaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "stationsIda": [
+        "MAD-CHA",
+        "OUR-OUR",
+        "SAN-COM",
+        "COR-ACO"
+      ],
+      "stationsVuelta": [
+        "COR-ACO",
+        "SAN-COM",
+        "OUR-OUR",
+        "MAD-CHA"
+      ],
+      "shapeIda": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          42.349,
+          -7.8712
+        ],
+        [
+          42.8705,
+          -8.5446
+        ],
+        [
+          43.3526,
+          -8.4095
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.3526,
+          -8.4095
+        ],
+        [
+          42.8705,
+          -8.5446
+        ],
+        [
+          42.349,
+          -7.8712
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "avgSpeedKmh": 195
+    },
+    {
+      "id": "ALV-MAD-BIL",
+      "code": "ALVIA",
+      "name": "Madrid Chamartín – Valladolid – Burgos – Bilbao",
+      "service": "alta_velocidad",
+      "nucleo": "Corredor",
+      "operator": "Renfe Alvia",
+      "directionIdaLabel": "Bilbao-Abando Indalecio Prieto",
+      "directionVueltaLabel": "Madrid-Chamartín-Clara Campoamor",
+      "stationsIda": [
+        "MAD-CHA",
+        "SEG-GUI",
+        "VLD-CGR",
+        "BUR-RMA",
+        "BIL-ABA"
+      ],
+      "stationsVuelta": [
+        "BIL-ABA",
+        "BUR-RMA",
+        "VLD-CGR",
+        "SEG-GUI",
+        "MAD-CHA"
+      ],
+      "shapeIda": [
+        [
+          40.4721,
+          -3.6824
+        ],
+        [
+          40.9102,
+          -4.0937
+        ],
+        [
+          41.6416,
+          -4.7283
+        ],
+        [
+          42.3712,
+          -3.6626
+        ],
+        [
+          43.2603,
+          -2.9277
+        ]
+      ],
+      "shapeVuelta": [
+        [
+          43.2603,
+          -2.9277
+        ],
+        [
+          42.3712,
+          -3.6626
+        ],
+        [
+          41.6416,
+          -4.7283
+        ],
+        [
+          40.9102,
+          -4.0937
+        ],
+        [
+          40.4721,
+          -3.6824
+        ]
+      ],
+      "avgSpeedKmh": 155
+    }
+  ],
+  "schedules": [
+    {
+      "id": "MAD-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "MAD-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Aeropuerto T4",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-FDM",
+          "offsetMin": 4,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-VAL",
+          "offsetMin": 10,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-AT4",
+          "offsetMin": 14,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "MAD-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-AT4",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-VAL",
+          "offsetMin": 4,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-FDM",
+          "offsetMin": 10,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 14,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C2-IDA",
+      "trainPrefix": "C2",
+      "lineId": "MAD-C2",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-GUA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ALC",
+          "offsetMin": 25,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-TOR",
+          "offsetMin": 36,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-COS",
+          "offsetMin": 45,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 57,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-REC",
+          "offsetMin": 60,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 64,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 68,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C2-VTA",
+      "trainPrefix": "C2V",
+      "lineId": "MAD-C2",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Guadalajara",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 4,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-REC",
+          "offsetMin": 8,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 11,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-COS",
+          "offsetMin": 23,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-TOR",
+          "offsetMin": 32,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-ALC",
+          "offsetMin": 43,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-GUA",
+          "offsetMin": 68,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C3-IDA",
+      "trainPrefix": "C3",
+      "lineId": "MAD-C3",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ARA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-PIN",
+          "offsetMin": 24,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-VBA",
+          "offsetMin": 37,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 44,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-SOL",
+          "offsetMin": 47,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 51,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 55,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C3-VTA",
+      "trainPrefix": "C3V",
+      "lineId": "MAD-C3",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Aranjuez",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 4,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-SOL",
+          "offsetMin": 8,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 11,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-VBA",
+          "offsetMin": 18,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-PIN",
+          "offsetMin": 31,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-ARA",
+          "offsetMin": 55,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C4-IDA",
+      "trainPrefix": "C4",
+      "lineId": "MAD-C4",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Alcobendas-S.S. de los Reyes",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-PAR",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-GET",
+          "offsetMin": 10,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-VALT",
+          "offsetMin": 15,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-VBA",
+          "offsetMin": 19,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 27,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-SOL",
+          "offsetMin": 30,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 35,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 39,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-CAN",
+          "offsetMin": 49,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ASR",
+          "offsetMin": 56,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C4-VTA",
+      "trainPrefix": "C4V",
+      "lineId": "MAD-C4",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Parla",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ASR",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-CAN",
+          "offsetMin": 7,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 17,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 21,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-SOL",
+          "offsetMin": 26,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 29,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-VBA",
+          "offsetMin": 37,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-VALT",
+          "offsetMin": 41,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-GET",
+          "offsetMin": 46,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-PAR",
+          "offsetMin": 56,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C5-IDA",
+      "trainPrefix": "C5",
+      "lineId": "MAD-C5",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Humanes",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-MOS",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ACO",
+          "offsetMin": 8,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-EMB",
+          "offsetMin": 24,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 27,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-MAL",
+          "offsetMin": 30,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-VALT",
+          "offsetMin": 39,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-LEG",
+          "offsetMin": 46,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-FUE",
+          "offsetMin": 54,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-HUM",
+          "offsetMin": 60,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C5-VTA",
+      "trainPrefix": "C5V",
+      "lineId": "MAD-C5",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Móstoles-El Soto",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-HUM",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-FUE",
+          "offsetMin": 6,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-LEG",
+          "offsetMin": 14,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-VALT",
+          "offsetMin": 21,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-MAL",
+          "offsetMin": 30,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 33,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-EMB",
+          "offsetMin": 36,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ACO",
+          "offsetMin": 52,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-MOS",
+          "offsetMin": 60,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C10-IDA",
+      "trainPrefix": "C10",
+      "lineId": "MAD-C10",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-VIL",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-ROZ",
+          "offsetMin": 21,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-MAJ",
+          "offsetMin": 26,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-POZ",
+          "offsetMin": 32,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-PPI",
+          "offsetMin": 42,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-MAL",
+          "offsetMin": 48,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 51,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-REC",
+          "offsetMin": 54,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 58,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 62,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MAD-C10-VTA",
+      "trainPrefix": "C10V",
+      "lineId": "MAD-C10",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Villalba",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-NMI",
+          "offsetMin": 4,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-REC",
+          "offsetMin": 8,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 11,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-MAL",
+          "offsetMin": 14,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-PPI",
+          "offsetMin": 20,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-POZ",
+          "offsetMin": 30,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAD-MAJ",
+          "offsetMin": 36,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-ROZ",
+          "offsetMin": 41,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAD-VIL",
+          "offsetMin": 62,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R1-IDA",
+      "trainPrefix": "R1",
+      "lineId": "BCN-R1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Mataró",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-HOS",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 6,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-CAT",
+          "offsetMin": 10,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-ARC",
+          "offsetMin": 12,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-CLO",
+          "offsetMin": 16,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-BAD",
+          "offsetMin": 25,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-MAT",
+          "offsetMin": 49,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R1-VTA",
+      "trainPrefix": "R1V",
+      "lineId": "BCN-R1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "L'Hospitalet de Llobregat",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-MAT",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-BAD",
+          "offsetMin": 24,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-CLO",
+          "offsetMin": 33,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-ARC",
+          "offsetMin": 37,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-CAT",
+          "offsetMin": 39,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 43,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-HOS",
+          "offsetMin": 49,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R2-IDA",
+      "trainPrefix": "R2",
+      "lineId": "BCN-R2",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Granollers Centre",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-SIT",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-CAS",
+          "offsetMin": 17,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-PRA",
+          "offsetMin": 30,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 38,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-PGR",
+          "offsetMin": 42,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-CLO",
+          "offsetMin": 46,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-GRA",
+          "offsetMin": 72,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R2-VTA",
+      "trainPrefix": "R2V",
+      "lineId": "BCN-R2",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Sitges",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-GRA",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-CLO",
+          "offsetMin": 26,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-PGR",
+          "offsetMin": 30,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 34,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-PRA",
+          "offsetMin": 42,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-CAS",
+          "offsetMin": 55,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-SIT",
+          "offsetMin": 72,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R4-IDA",
+      "trainPrefix": "R4",
+      "lineId": "BCN-R4",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Terrassa Estació del Nord",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-HOS",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 6,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-CAT",
+          "offsetMin": 10,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-ARC",
+          "offsetMin": 12,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-SAB",
+          "offsetMin": 35,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-TER",
+          "offsetMin": 47,
+          "platform": "10"
+        }
+      ]
+    },
+    {
+      "id": "BCN-R4-VTA",
+      "trainPrefix": "R4V",
+      "lineId": "BCN-R4",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "L'Hospitalet de Llobregat",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-TER",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-SAB",
+          "offsetMin": 12,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-ARC",
+          "offsetMin": 35,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-CAT",
+          "offsetMin": 37,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 41,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-HOS",
+          "offsetMin": 47,
+          "platform": "10"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "VLC-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Gandia",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-SIL",
+          "offsetMin": 13,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-CUL",
+          "offsetMin": 39,
+          "platform": "9"
+        },
+        {
+          "stationId": "VLC-GAN",
+          "offsetMin": 64,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "VLC-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "València Nord",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-GAN",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-CUL",
+          "offsetMin": 25,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-SIL",
+          "offsetMin": 51,
+          "platform": "9"
+        },
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 64,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C2-IDA",
+      "trainPrefix": "C2",
+      "lineId": "VLC-C2",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Xàtiva",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-SIL",
+          "offsetMin": 14,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-ALZ",
+          "offsetMin": 40,
+          "platform": "9"
+        },
+        {
+          "stationId": "VLC-XAT",
+          "offsetMin": 61,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C2-VTA",
+      "trainPrefix": "C2V",
+      "lineId": "VLC-C2",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "València Nord",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-XAT",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-ALZ",
+          "offsetMin": 21,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-SIL",
+          "offsetMin": 47,
+          "platform": "9"
+        },
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 61,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C6-IDA",
+      "trainPrefix": "C6",
+      "lineId": "VLC-C6",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Castelló de la Plana",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-SAG",
+          "offsetMin": 25,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-CAS",
+          "offsetMin": 64,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "VLC-C6-VTA",
+      "trainPrefix": "C6V",
+      "lineId": "VLC-C6",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "València Nord",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-CAS",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLC-SAG",
+          "offsetMin": 39,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-NOR",
+          "offsetMin": 64,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "SEV-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "SEV-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Utrera",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-LOR",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 53,
+          "platform": "3"
+        },
+        {
+          "stationId": "SEV-SBE",
+          "offsetMin": 56,
+          "platform": "6"
+        },
+        {
+          "stationId": "SEV-VRO",
+          "offsetMin": 59,
+          "platform": "9"
+        },
+        {
+          "stationId": "SEV-DHE",
+          "offsetMin": 71,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-UTR",
+          "offsetMin": 89,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "SEV-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "SEV-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Lora del Río",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-UTR",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-DHE",
+          "offsetMin": 18,
+          "platform": "3"
+        },
+        {
+          "stationId": "SEV-VRO",
+          "offsetMin": 30,
+          "platform": "6"
+        },
+        {
+          "stationId": "SEV-SBE",
+          "offsetMin": 33,
+          "platform": "9"
+        },
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 36,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-LOR",
+          "offsetMin": 89,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "SEV-C5-IDA",
+      "trainPrefix": "C5",
+      "lineId": "SEV-C5",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Benacazón",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-BEN",
+          "offsetMin": 27,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "SEV-C5-VTA",
+      "trainPrefix": "C5V",
+      "lineId": "SEV-C5",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Sevilla-Santa Justa",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-BEN",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 27,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MAL-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "MAL-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Fuengirola",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-CAL",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 2,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAL-AER",
+          "offsetMin": 12,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAL-TOR",
+          "offsetMin": 21,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAL-BEN",
+          "offsetMin": 28,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-FUE",
+          "offsetMin": 43,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MAL-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "MAL-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Málaga-Centro Alameda",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-FUE",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-BEN",
+          "offsetMin": 15,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAL-TOR",
+          "offsetMin": 22,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAL-AER",
+          "offsetMin": 31,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 41,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-CAL",
+          "offsetMin": 43,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MAL-C2-IDA",
+      "trainPrefix": "C2",
+      "lineId": "MAL-C2",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Álora",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-CAL",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 2,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAL-ALO",
+          "offsetMin": 34,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "MAL-C2-VTA",
+      "trainPrefix": "C2V",
+      "lineId": "MAL-C2",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Málaga-Centro Alameda",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-ALO",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 32,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAL-CAL",
+          "offsetMin": 34,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "CAD-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "CAD-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Jerez de la Frontera",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "CAD-CAD",
+          "offsetMin": 0,
+          "platform": "8"
+        },
+        {
+          "stationId": "CAD-SFB",
+          "offsetMin": 12,
+          "platform": "11"
+        },
+        {
+          "stationId": "CAD-PRE",
+          "offsetMin": 21,
+          "platform": "2"
+        },
+        {
+          "stationId": "CAD-PSM",
+          "offsetMin": 31,
+          "platform": "5"
+        },
+        {
+          "stationId": "CAD-JER",
+          "offsetMin": 45,
+          "platform": "8"
+        }
+      ]
+    },
+    {
+      "id": "CAD-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "CAD-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Cádiz",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "CAD-JER",
+          "offsetMin": 0,
+          "platform": "8"
+        },
+        {
+          "stationId": "CAD-PSM",
+          "offsetMin": 14,
+          "platform": "11"
+        },
+        {
+          "stationId": "CAD-PRE",
+          "offsetMin": 24,
+          "platform": "2"
+        },
+        {
+          "stationId": "CAD-SFB",
+          "offsetMin": 33,
+          "platform": "5"
+        },
+        {
+          "stationId": "CAD-CAD",
+          "offsetMin": 45,
+          "platform": "8"
+        }
+      ]
+    },
+    {
+      "id": "AST-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "AST-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Pola de Lena",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "AST-GIJ",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "AST-OVI",
+          "offsetMin": 30,
+          "platform": "9"
+        },
+        {
+          "stationId": "AST-LLA",
+          "offsetMin": 32,
+          "platform": "12"
+        },
+        {
+          "stationId": "AST-PLE",
+          "offsetMin": 60,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "AST-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "AST-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Gijón Sanz Crespo",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "AST-PLE",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "AST-LLA",
+          "offsetMin": 28,
+          "platform": "9"
+        },
+        {
+          "stationId": "AST-OVI",
+          "offsetMin": 30,
+          "platform": "12"
+        },
+        {
+          "stationId": "AST-GIJ",
+          "offsetMin": 60,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "AST-C3-IDA",
+      "trainPrefix": "C3",
+      "lineId": "AST-C3",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Avilés",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "AST-LLA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "AST-OVI",
+          "offsetMin": 2,
+          "platform": "9"
+        },
+        {
+          "stationId": "AST-AVI",
+          "offsetMin": 30,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "AST-C3-VTA",
+      "trainPrefix": "C3V",
+      "lineId": "AST-C3",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Llamaquique",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "AST-AVI",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "AST-OVI",
+          "offsetMin": 28,
+          "platform": "9"
+        },
+        {
+          "stationId": "AST-LLA",
+          "offsetMin": 30,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "BIL-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "BIL-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Santurtzi",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BIL-BAR",
+          "offsetMin": 10,
+          "platform": "10"
+        },
+        {
+          "stationId": "BIL-POR",
+          "offsetMin": 17,
+          "platform": "1"
+        },
+        {
+          "stationId": "BIL-SAN",
+          "offsetMin": 20,
+          "platform": "4"
+        }
+      ]
+    },
+    {
+      "id": "BIL-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "BIL-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Bilbao-Abando Indalecio Prieto",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BIL-SAN",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BIL-POR",
+          "offsetMin": 3,
+          "platform": "10"
+        },
+        {
+          "stationId": "BIL-BAR",
+          "offsetMin": 10,
+          "platform": "1"
+        },
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 20,
+          "platform": "4"
+        }
+      ]
+    },
+    {
+      "id": "BIL-C3-IDA",
+      "trainPrefix": "C3",
+      "lineId": "BIL-C3",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Orduña",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BIL-LLO",
+          "offsetMin": 17,
+          "platform": "10"
+        },
+        {
+          "stationId": "BIL-ORD",
+          "offsetMin": 38,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "BIL-C3-VTA",
+      "trainPrefix": "C3V",
+      "lineId": "BIL-C3",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Bilbao-Abando Indalecio Prieto",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "BIL-ORD",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BIL-LLO",
+          "offsetMin": 21,
+          "platform": "10"
+        },
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 38,
+          "platform": "1"
+        }
+      ]
+    },
+    {
+      "id": "SS-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "SS-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Brinkola",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SS-IRU",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SS-DON",
+          "offsetMin": 19,
+          "platform": "3"
+        },
+        {
+          "stationId": "SS-HER",
+          "offsetMin": 27,
+          "platform": "6"
+        },
+        {
+          "stationId": "SS-TOL",
+          "offsetMin": 49,
+          "platform": "9"
+        },
+        {
+          "stationId": "SS-BRI",
+          "offsetMin": 80,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "SS-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "SS-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Irun",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SS-BRI",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SS-TOL",
+          "offsetMin": 31,
+          "platform": "3"
+        },
+        {
+          "stationId": "SS-HER",
+          "offsetMin": 53,
+          "platform": "6"
+        },
+        {
+          "stationId": "SS-DON",
+          "offsetMin": 61,
+          "platform": "9"
+        },
+        {
+          "stationId": "SS-IRU",
+          "offsetMin": 80,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "SDR-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "SDR-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Reinosa",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SDR-SAN",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SDR-TOR",
+          "offsetMin": 27,
+          "platform": "3"
+        },
+        {
+          "stationId": "SDR-REI",
+          "offsetMin": 71,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "SDR-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "SDR-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Santander",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "SDR-REI",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "SDR-TOR",
+          "offsetMin": 44,
+          "platform": "3"
+        },
+        {
+          "stationId": "SDR-SAN",
+          "offsetMin": 71,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "MUR-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "MUR-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Alicante-Terminal",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "MUR-CAR",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MUR-ORI",
+          "offsetMin": 22,
+          "platform": "9"
+        },
+        {
+          "stationId": "MUR-ELC",
+          "offsetMin": 55,
+          "platform": "12"
+        },
+        {
+          "stationId": "ALC-TER",
+          "offsetMin": 76,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MUR-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "MUR-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Murcia del Carmen",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "ALC-TER",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "MUR-ELC",
+          "offsetMin": 21,
+          "platform": "9"
+        },
+        {
+          "stationId": "MUR-ORI",
+          "offsetMin": 54,
+          "platform": "12"
+        },
+        {
+          "stationId": "MUR-CAR",
+          "offsetMin": 76,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "ZAZ-C1-IDA",
+      "trainPrefix": "C1",
+      "lineId": "ZAZ-C1",
+      "service": "cercanias",
+      "direction": "ida",
+      "headsign": "Casetas",
+      "firstDepartureMin": 330,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "ZAZ-MIR",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "ZAZ-GOY",
+          "offsetMin": 4,
+          "platform": "10"
+        },
+        {
+          "stationId": "ZAZ-DEL",
+          "offsetMin": 8,
+          "platform": "1"
+        },
+        {
+          "stationId": "ZAZ-CAS",
+          "offsetMin": 23,
+          "platform": "4"
+        }
+      ]
+    },
+    {
+      "id": "ZAZ-C1-VTA",
+      "trainPrefix": "C1V",
+      "lineId": "ZAZ-C1",
+      "service": "cercanias",
+      "direction": "vuelta",
+      "headsign": "Miraflores",
+      "firstDepartureMin": 338,
+      "lastDepartureMin": 1425,
+      "headwayMin": 15,
+      "stopOffsets": [
+        {
+          "stationId": "ZAZ-CAS",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "ZAZ-DEL",
+          "offsetMin": 15,
+          "platform": "10"
+        },
+        {
+          "stationId": "ZAZ-GOY",
+          "offsetMin": 19,
+          "platform": "1"
+        },
+        {
+          "stationId": "ZAZ-MIR",
+          "offsetMin": 23,
+          "platform": "4"
+        }
+      ]
+    },
+    {
+      "id": "MD-MAD-TOL-IDA",
+      "trainPrefix": "AVN",
+      "lineId": "MD-MAD-TOL",
+      "service": "media_distancia",
+      "direction": "ida",
+      "headsign": "Toledo",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "TOL-TOL",
+          "offsetMin": 29,
+          "platform": "4"
+        }
+      ]
+    },
+    {
+      "id": "MD-MAD-TOL-VTA",
+      "trainPrefix": "AVNV",
+      "lineId": "MD-MAD-TOL",
+      "service": "media_distancia",
+      "direction": "vuelta",
+      "headsign": "Madrid-Puerta de Atocha",
+      "firstDepartureMin": 413,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "TOL-TOL",
+          "offsetMin": 0,
+          "platform": "1"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 29,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MD-MAD-VLD-IDA",
+      "trainPrefix": "AVN",
+      "lineId": "MD-MAD-VLD",
+      "service": "media_distancia",
+      "direction": "ida",
+      "headsign": "Valladolid-Campo Grande",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "SEG-GUI",
+          "offsetMin": 22,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLD-CGR",
+          "offsetMin": 57,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MD-MAD-VLD-VTA",
+      "trainPrefix": "AVNV",
+      "lineId": "MD-MAD-VLD",
+      "service": "media_distancia",
+      "direction": "vuelta",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 413,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "VLD-CGR",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "SEG-GUI",
+          "offsetMin": 35,
+          "platform": "3"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 57,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "MD-BCN-FIG-IDA",
+      "trainPrefix": "MD",
+      "lineId": "MD-BCN-FIG",
+      "service": "media_distancia",
+      "direction": "ida",
+      "headsign": "Figueres-Vilafant",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BCN-PGR",
+          "offsetMin": 3,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-GRA",
+          "offsetMin": 20,
+          "platform": "1"
+        },
+        {
+          "stationId": "GIR-GIR",
+          "offsetMin": 59,
+          "platform": "9"
+        },
+        {
+          "stationId": "FIG-VIL",
+          "offsetMin": 81,
+          "platform": "11"
+        }
+      ]
+    },
+    {
+      "id": "MD-BCN-FIG-VTA",
+      "trainPrefix": "MDV",
+      "lineId": "MD-BCN-FIG",
+      "service": "media_distancia",
+      "direction": "vuelta",
+      "headsign": "Barcelona-Sants",
+      "firstDepartureMin": 413,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "FIG-VIL",
+          "offsetMin": 0,
+          "platform": "11"
+        },
+        {
+          "stationId": "GIR-GIR",
+          "offsetMin": 22,
+          "platform": "3"
+        },
+        {
+          "stationId": "BCN-GRA",
+          "offsetMin": 61,
+          "platform": "1"
+        },
+        {
+          "stationId": "BCN-PGR",
+          "offsetMin": 78,
+          "platform": "4"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 81,
+          "platform": "7"
+        }
+      ]
+    },
+    {
+      "id": "MD-SEV-MAL-IDA",
+      "trainPrefix": "AVN",
+      "lineId": "MD-SEV-MAL",
+      "service": "media_distancia",
+      "direction": "ida",
+      "headsign": "Málaga-María Zambrano",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 47,
+          "platform": "11"
+        },
+        {
+          "stationId": "ANT-STA",
+          "offsetMin": 85,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 103,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "MD-SEV-MAL-VTA",
+      "trainPrefix": "AVNV",
+      "lineId": "MD-SEV-MAL",
+      "service": "media_distancia",
+      "direction": "vuelta",
+      "headsign": "Sevilla-Santa Justa",
+      "firstDepartureMin": 413,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "ANT-STA",
+          "offsetMin": 18,
+          "platform": "9"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 56,
+          "platform": "2"
+        },
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 103,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MD-GAL-ATL-IDA",
+      "trainPrefix": "MD",
+      "lineId": "MD-GAL-ATL",
+      "service": "media_distancia",
+      "direction": "ida",
+      "headsign": "Vigo-Urzáiz",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "COR-ACO",
+          "offsetMin": 0,
+          "platform": "8"
+        },
+        {
+          "stationId": "SAN-COM",
+          "offsetMin": 31,
+          "platform": "3"
+        },
+        {
+          "stationId": "VIG-URZ",
+          "offsetMin": 72,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "MD-GAL-ATL-VTA",
+      "trainPrefix": "MDV",
+      "lineId": "MD-GAL-ATL",
+      "service": "media_distancia",
+      "direction": "vuelta",
+      "headsign": "A Coruña",
+      "firstDepartureMin": 413,
+      "lastDepartureMin": 1320,
+      "headwayMin": 45,
+      "stopOffsets": [
+        {
+          "stationId": "VIG-URZ",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "SAN-COM",
+          "offsetMin": 41,
+          "platform": "3"
+        },
+        {
+          "stationId": "COR-ACO",
+          "offsetMin": 72,
+          "platform": "2"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-BCN-IDA",
+      "trainPrefix": "AVE",
+      "lineId": "AVE-MAD-BCN",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "Barcelona-Sants",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "ZAZ-DEL",
+          "offsetMin": 74,
+          "platform": "10"
+        },
+        {
+          "stationId": "LLE-PIR",
+          "offsetMin": 110,
+          "platform": "11"
+        },
+        {
+          "stationId": "TAR-CAM",
+          "offsetMin": 130,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 151,
+          "platform": "7"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-BCN-VTA",
+      "trainPrefix": "AVEV",
+      "lineId": "AVE-MAD-BCN",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Puerta de Atocha",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "TAR-CAM",
+          "offsetMin": 21,
+          "platform": "4"
+        },
+        {
+          "stationId": "LLE-PIR",
+          "offsetMin": 41,
+          "platform": "11"
+        },
+        {
+          "stationId": "ZAZ-DEL",
+          "offsetMin": 77,
+          "platform": "4"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 151,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-SEV-IDA",
+      "trainPrefix": "AVE",
+      "lineId": "AVE-MAD-SEV",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "Sevilla-Santa Justa",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "CIU-REA",
+          "offsetMin": 47,
+          "platform": "11"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 89,
+          "platform": "2"
+        },
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 124,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-SEV-VTA",
+      "trainPrefix": "AVEV",
+      "lineId": "AVE-MAD-SEV",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Puerta de Atocha",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "SEV-SJU",
+          "offsetMin": 0,
+          "platform": "12"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 35,
+          "platform": "11"
+        },
+        {
+          "stationId": "CIU-REA",
+          "offsetMin": 77,
+          "platform": "2"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 124,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-VAL-IDA",
+      "trainPrefix": "AVE",
+      "lineId": "AVE-MAD-VAL",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "València Joaquín Sorolla",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "CUE-FZO",
+          "offsetMin": 40,
+          "platform": "11"
+        },
+        {
+          "stationId": "VLC-SOR",
+          "offsetMin": 87,
+          "platform": "9"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-VAL-VTA",
+      "trainPrefix": "AVEV",
+      "lineId": "AVE-MAD-VAL",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "VLC-SOR",
+          "offsetMin": 0,
+          "platform": "3"
+        },
+        {
+          "stationId": "CUE-FZO",
+          "offsetMin": 47,
+          "platform": "11"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 87,
+          "platform": "12"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-MAL-IDA",
+      "trainPrefix": "AVE",
+      "lineId": "AVE-MAD-MAL",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "Málaga-María Zambrano",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 87,
+          "platform": "11"
+        },
+        {
+          "stationId": "ANT-STA",
+          "offsetMin": 116,
+          "platform": "12"
+        },
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 130,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "AVE-MAD-MAL-VTA",
+      "trainPrefix": "AVEV",
+      "lineId": "AVE-MAD-MAL",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Puerta de Atocha",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAL-MZA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "ANT-STA",
+          "offsetMin": 14,
+          "platform": "9"
+        },
+        {
+          "stationId": "COR-COR",
+          "offsetMin": 43,
+          "platform": "2"
+        },
+        {
+          "stationId": "MAD-ATO",
+          "offsetMin": 130,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "EUR-BCN-ALI-IDA",
+      "trainPrefix": "EUR",
+      "lineId": "EUR-BCN-ALI",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "Alicante-Terminal",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "TAR-CAM",
+          "offsetMin": 34,
+          "platform": "4"
+        },
+        {
+          "stationId": "VLC-CAS",
+          "offsetMin": 112,
+          "platform": "9"
+        },
+        {
+          "stationId": "VLC-SOR",
+          "offsetMin": 142,
+          "platform": "12"
+        },
+        {
+          "stationId": "ALC-TER",
+          "offsetMin": 198,
+          "platform": "6"
+        }
+      ]
+    },
+    {
+      "id": "EUR-BCN-ALI-VTA",
+      "trainPrefix": "EURV",
+      "lineId": "EUR-BCN-ALI",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Barcelona-Sants",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "ALC-TER",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-SOR",
+          "offsetMin": 56,
+          "platform": "6"
+        },
+        {
+          "stationId": "VLC-CAS",
+          "offsetMin": 86,
+          "platform": "9"
+        },
+        {
+          "stationId": "TAR-CAM",
+          "offsetMin": 164,
+          "platform": "10"
+        },
+        {
+          "stationId": "BCN-SAN",
+          "offsetMin": 198,
+          "platform": "7"
+        }
+      ]
+    },
+    {
+      "id": "ALV-MAD-GAL-IDA",
+      "trainPrefix": "ALV",
+      "lineId": "ALV-MAD-GAL",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "A Coruña",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "OUR-OUR",
+          "offsetMin": 144,
+          "platform": "11"
+        },
+        {
+          "stationId": "SAN-COM",
+          "offsetMin": 173,
+          "platform": "6"
+        },
+        {
+          "stationId": "COR-ACO",
+          "offsetMin": 193,
+          "platform": "5"
+        }
+      ]
+    },
+    {
+      "id": "ALV-MAD-GAL-VTA",
+      "trainPrefix": "ALVV",
+      "lineId": "ALV-MAD-GAL",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "COR-ACO",
+          "offsetMin": 0,
+          "platform": "8"
+        },
+        {
+          "stationId": "SAN-COM",
+          "offsetMin": 20,
+          "platform": "3"
+        },
+        {
+          "stationId": "OUR-OUR",
+          "offsetMin": 49,
+          "platform": "2"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 193,
+          "platform": "3"
+        }
+      ]
+    },
+    {
+      "id": "ALV-MAD-BIL-IDA",
+      "trainPrefix": "ALV",
+      "lineId": "ALV-MAD-BIL",
+      "service": "alta_velocidad",
+      "direction": "ida",
+      "headsign": "Bilbao-Abando Indalecio Prieto",
+      "firstDepartureMin": 390,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 0,
+          "platform": "6"
+        },
+        {
+          "stationId": "SEG-GUI",
+          "offsetMin": 28,
+          "platform": "3"
+        },
+        {
+          "stationId": "VLD-CGR",
+          "offsetMin": 72,
+          "platform": "9"
+        },
+        {
+          "stationId": "BUR-RMA",
+          "offsetMin": 126,
+          "platform": "4"
+        },
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 178,
+          "platform": "7"
+        }
+      ]
+    },
+    {
+      "id": "ALV-MAD-BIL-VTA",
+      "trainPrefix": "ALVV",
+      "lineId": "ALV-MAD-BIL",
+      "service": "alta_velocidad",
+      "direction": "vuelta",
+      "headsign": "Madrid-Chamartín-Clara Campoamor",
+      "firstDepartureMin": 420,
+      "lastDepartureMin": 1320,
+      "headwayMin": 60,
+      "stopOffsets": [
+        {
+          "stationId": "BIL-ABA",
+          "offsetMin": 0,
+          "platform": "7"
+        },
+        {
+          "stationId": "BUR-RMA",
+          "offsetMin": 52,
+          "platform": "10"
+        },
+        {
+          "stationId": "VLD-CGR",
+          "offsetMin": 106,
+          "platform": "9"
+        },
+        {
+          "stationId": "SEG-GUI",
+          "offsetMin": 150,
+          "platform": "9"
+        },
+        {
+          "stationId": "MAD-CHA",
+          "offsetMin": 178,
+          "platform": "6"
+        }
+      ]
+    }
+  ]
+}

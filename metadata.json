@@ -1,0 +1,6 @@
+{
+  "name": "Trenes by XivIoT",
+  "description": "Horarios de trenes Renfe en tiempo real y offline: Cercanías, Rodalies, Media Distancia, Avant, AVE y Larga Distancia en toda España.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

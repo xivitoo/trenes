@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Trenes by XivIoT — Horarios Renfe en Tiempo Real y Offline</title>
+    <meta
+      name="description"
+      content="Consulta horarios de Cercanías, Rodalies, Media Distancia, Avant y AVE en toda España. Mapa aislado por línea, posición GPS y modo offline en Trenes by XivIoT."
+    />
+    <link rel="canonical" href="https://xiviot.com/trenes" />
+    <link rel="alternate" hreflang="es-ES" href="https://xiviot.com/trenes" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://xiviot.com/trenes" />
+    <meta property="og:site_name" content="Trenes by XivIoT" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Trenes by XivIoT — Horarios Renfe en Tiempo Real y Offline" />
+    <meta
+      property="og:description"
+      content="Horarios en vivo, retrasos, vías y mapa aislado por línea para Cercanías, Rodalies, Media Distancia, Avant y AVE en España."
+    />
+    <meta property="og:image" content="https://xiviot.com/trenes/og-image.png" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Trenes by XivIoT — Horarios Renfe en Tiempo Real y Offline" />
+    <meta
+      name="twitter:description"
+      content="Consulta salidas de trenes Renfe en tiempo real y sin conexión en toda España."
+    />
+    <meta name="twitter:image" content="https://xiviot.com/trenes/og-image.png" />
+
+    <!-- PWA & iOS Safari -->
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Trenes" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://xiviot.com/#organization",
+            "name": "XivIoT",
+            "url": "https://xiviot.com/",
+            "logo": "https://xiviot.com/trenes/pwa-512x512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://xiviot.com/trenes#website",
+            "url": "https://xiviot.com/trenes",
+            "name": "Trenes by XivIoT",
+            "inLanguage": "es-ES",
+            "publisher": { "@id": "https://xiviot.com/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://xiviot.com/trenes#webapp",
+            "name": "Trenes by XivIoT",
+            "url": "https://xiviot.com/trenes",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "es-ES",
+            "description": "Aplicación web progresiva offline-first para consultar horarios, retrasos, vías y posición en tiempo real de trenes Renfe en España.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "publisher": { "@id": "https://xiviot.com/#organization" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://xiviot.com/trenes#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Suite XivIoT",
+                "item": "https://xiviot.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Trenes by XivIoT",
+                "item": "https://xiviot.com/trenes"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://xiviot.com/trenes#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Funciona Trenes by XivIoT sin conexión a internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. La aplicación guarda el catálogo estático de estaciones, líneas y horarios base en IndexedDB y mediante Service Worker para seguir funcionando sin cobertura."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué servicios de Renfe incluye?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Incluye los 12 núcleos de Cercanías y Rodalies, corredores de Media Distancia y Avant, y servicios de Alta Velocidad y Larga Distancia (AVE, Avlo, Alvia, Euromed e Intercity)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cada cuánto se actualizan los trenes en tiempo real?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuando el proxy GTFS-RT está disponible, las salidas, retrasos, vías y posiciones GPS se actualizan automáticamente cada minuto."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('trenes-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
