@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Importador oficial de GTFS desde NAP (nap.transportes.gob.es)
+ * Importador oficial de GTFS desde NAP (nap.transportes.gob.es) — API v2 + fallback v1
  *
  * Sincroniza los 4 conjuntos oficiales cuando NAP_API_KEY está configurado:
  *   - 933  : Metro de Madrid
@@ -19,8 +19,13 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
 
-const NAP_BASE = 'https://nap.transportes.gob.es/api';
+const NAP_ORIGIN = 'https://nap.transportes.gob.es';
+const NAP_V2_BASE = `${NAP_ORIGIN}/api/v2`;
+const NAP_V1_BASE = `${NAP_ORIGIN}/api`;
+
 export const NAP_DATASET_IDS = {
   renfeLdMdAve: 897,
   renfeCercanias: 929,
@@ -95,11 +100,54 @@ function readCsv(filePath) {
   return lines.slice(1).map((line) => {
     const cols = parseCsvLine(line);
     const row = {};
-    headers.forEach((h, idx) => {
-      row[h] = cols[idx] ?? '';
-    });
+    for (let idx = 0; idx < headers.length; idx++) {
+      row[headers[idx]] = cols[idx] ?? '';
+    }
     return row;
   });
+}
+
+async function streamCsv(filePath, onRow) {
+  if (!fs.existsSync(filePath)) return;
+  const stream = fs.createReadStream(filePath, { encoding: 'utf8' });
+  const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
+  let headers = null;
+  let headerIdxMap = null;
+
+  try {
+    for await (const rawLine of rl) {
+      if (!rawLine) continue;
+      const line = headers === null ? rawLine.replace(/^\uFEFF/, '') : rawLine;
+      if (!line.trim()) continue;
+      if (headers === null) {
+        headers = parseCsvLine(line);
+        headerIdxMap = {};
+        headers.forEach((h, i) => {
+          headerIdxMap[h] = i;
+        });
+        continue;
+      }
+      const cols = parseCsvLine(line);
+      await onRow(cols, headerIdxMap);
+    }
+  } finally {
+    rl.close();
+    stream.destroy();
+  }
+}
+
+function findGtfsRootDir(dir, depth = 0) {
+  if (fs.existsSync(path.join(dir, 'stops.txt')) && fs.existsSync(path.join(dir, 'routes.txt'))) {
+    return dir;
+  }
+  if (depth >= 2) return null;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      const found = findGtfsRootDir(path.join(dir, entry.name), depth + 1);
+      if (found) return found;
+    }
+  }
+  return null;
 }
 
 function normalizeName(s) {
@@ -108,6 +156,16 @@ function normalizeName(s) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]/g, '');
+}
+
+function lookupMetroWebId(name, webIdLookup) {
+  const norm = normalizeName(name);
+  if (!norm) return undefined;
+  const direct = webIdLookup.get(norm);
+  if (direct) return direct;
+  const stripped = norm.replace(/^(estaciondemetro|estacionde|metro)/, '');
+  if (stripped && webIdLookup.has(stripped)) return webIdLookup.get(stripped);
+  return undefined;
 }
 
 function parseGtfsTimeToMin(hhmmss) {
@@ -133,6 +191,11 @@ function normalizeLineCode(shortName, serviceType) {
     if (/^\d+$/.test(clean)) return `ML${clean}`;
     return clean || 'ML?';
   }
+  if (serviceType === 'cercanias') {
+    const cMatch = clean.match(/^C-?(\d+[A-Z]?)$/);
+    if (cMatch) return `C-${cMatch[1]}`;
+    return clean || 'CERC';
+  }
   return clean || serviceType.toUpperCase();
 }
 
@@ -144,113 +207,219 @@ function classifyRenfeLdMdService(route) {
   return 'media_distancia';
 }
 
-function extractFicheroIdFromMeta(meta, datasetId) {
-  if (!meta) return null;
+function unwrapNapEnvelope(json) {
+  if (json && typeof json === 'object' && !Array.isArray(json) && 'data' in json && json.data != null) {
+    return json.data;
+  }
+  return json;
+}
 
-  const pickBestFile = (arr) => {
-    if (!Array.isArray(arr) || arr.length === 0) return null;
-    const gtfsCandidates = arr.filter((f) => {
-      const str = JSON.stringify(f).toLowerCase();
-      return str.includes('gtfs') || str.includes('zip');
-    });
-    const list = gtfsCandidates.length > 0 ? gtfsCandidates : arr;
-    const sorted = [...list].sort((a, b) => {
-      const idA = Number(a.ficheroId ?? a.id ?? 0);
-      const idB = Number(b.ficheroId ?? b.id ?? 0);
-      return idB - idA;
-    });
-    const chosen = sorted[0];
-    return chosen?.ficheroId ?? chosen?.id ?? null;
+function pickBestGtfsFile(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return null;
+
+  const isGtfs = (f) => {
+    const tipo = String(f.nombreTipoFichero ?? f.tipoFichero ?? '').toLowerCase();
+    if (tipo.includes('gtfs')) return true;
+    const str = JSON.stringify(f).toLowerCase();
+    return str.includes('gtfs') || str.includes('.zip');
   };
 
-  if (Array.isArray(meta)) {
-    const matchingDataset = meta.find(
-      (item) => Number(item.conjuntoDatoId ?? item.idConjuntoDato ?? item.id) === Number(datasetId)
+  const validGtfs = arr.filter((f) => isGtfs(f) && f.esValido !== false);
+  const anyGtfs = arr.filter((f) => isGtfs(f));
+  const validAny = arr.filter((f) => f.esValido !== false);
+
+  const list =
+    validGtfs.length > 0
+      ? validGtfs
+      : anyGtfs.length > 0
+      ? anyGtfs
+      : validAny.length > 0
+      ? validAny
+      : arr;
+
+  const sorted = [...list].sort((a, b) => {
+    const tsA = Date.parse(a.fechaActualizacion ?? a.fechaModificacion ?? '') || 0;
+    const tsB = Date.parse(b.fechaActualizacion ?? b.fechaModificacion ?? '') || 0;
+    if (tsB !== tsA) return tsB - tsA;
+    const idA = Number(a.ficheroId ?? a.idFichero ?? a.id ?? 0);
+    const idB = Number(b.ficheroId ?? b.idFichero ?? b.id ?? 0);
+    return idB - idA;
+  });
+
+  const chosen = sorted[0];
+  return chosen?.ficheroId ?? chosen?.idFichero ?? chosen?.id ?? null;
+}
+
+export function extractFicheroIdFromMeta(meta, datasetId) {
+  if (!meta) return null;
+  const payload = unwrapNapEnvelope(meta);
+  if (!payload) return null;
+
+  if (Array.isArray(payload)) {
+    const matchingDataset = payload.find(
+      (item) =>
+        Number(item.conjuntoDatoId ?? item.idConjuntoDato ?? item.id) === Number(datasetId)
     );
     if (matchingDataset) {
       if (Array.isArray(matchingDataset.ficheros)) {
-        return pickBestFile(matchingDataset.ficheros);
+        return pickBestGtfsFile(matchingDataset.ficheros);
       }
       return matchingDataset.ficheroId ?? matchingDataset.idFichero ?? null;
     }
-    return pickBestFile(meta);
+    return pickBestGtfsFile(payload);
   }
 
-  if (Array.isArray(meta.ficheros)) {
-    return pickBestFile(meta.ficheros);
+  if (Array.isArray(payload.ficheros)) {
+    return pickBestGtfsFile(payload.ficheros);
   }
-  return meta.ficheroId ?? meta.idFichero ?? meta.id ?? null;
+
+  if (Array.isArray(payload.items)) {
+    return extractFicheroIdFromMeta(payload.items, datasetId);
+  }
+
+  return payload.ficheroId ?? payload.idFichero ?? null;
 }
 
-async function resolveNapFicheroId(datasetId, token) {
+export async function resolveNapFicheroId(datasetId, token, fetchImpl = fetch) {
   const headers = { ApiKey: token, Accept: 'application/json' };
+  const diagnostics = [];
 
+  // 1. Endpoint oficial NAP API v2: GET /api/v2/conjunto-dato/{conjuntoDatoId}
   try {
-    const res = await fetch(`${NAP_BASE}/Fichero/${datasetId}`, { headers });
+    const res = await fetchImpl(`${NAP_V2_BASE}/conjunto-dato/${datasetId}`, { headers });
     if (res.ok) {
-      const meta = await res.json();
-      const fid = extractFicheroIdFromMeta(meta, datasetId);
+      const json = await res.json();
+      const fid = extractFicheroIdFromMeta(json, datasetId);
       if (fid) return String(fid);
+      const msg = json?.message ? ` (${json.message})` : '';
+      diagnostics.push(`v2/conjunto-dato/${datasetId}: sin ficheros GTFS${msg}`);
+    } else {
+      let msg = '';
+      try {
+        const errJson = await res.json();
+        msg = errJson?.message ? ` - ${errJson.message}` : '';
+      } catch {
+        // ignore non-json error body
+      }
+      diagnostics.push(`v2/conjunto-dato/${datasetId}: HTTP ${res.status}${msg}`);
     }
-  } catch {
-    // Fallback to GetList
+  } catch (err) {
+    diagnostics.push(`v2/conjunto-dato/${datasetId}: ${err.message}`);
   }
 
-  const listRes = await fetch(`${NAP_BASE}/Fichero/GetList`, { headers });
-  if (!listRes.ok) {
-    throw new Error(`No se pudo consultar NAP para conjunto ${datasetId} (HTTP ${listRes.status})`);
+  // 2. Fallback API v1: /api/Fichero/{datasetId} y /api/Fichero/GetList
+  for (const url of [`${NAP_V1_BASE}/Fichero/${datasetId}`, `${NAP_V1_BASE}/Fichero/GetList`]) {
+    try {
+      const res = await fetchImpl(url, { headers });
+      if (res.ok) {
+        const json = await res.json();
+        const fid = extractFicheroIdFromMeta(json, datasetId);
+        if (fid) return String(fid);
+        diagnostics.push(`${url}: sin coincidencia`);
+      } else {
+        diagnostics.push(`${url}: HTTP ${res.status}`);
+      }
+    } catch (err) {
+      diagnostics.push(`${url}: ${err.message}`);
+    }
   }
-  const listJson = await listRes.json();
-  const fid = extractFicheroIdFromMeta(listJson, datasetId);
-  if (!fid) {
-    throw new Error(`No se encontró ficheroId GTFS para el conjunto NAP ${datasetId}`);
-  }
-  return String(fid);
+
+  throw new Error(
+    `No se encontró ficheroId GTFS para el conjunto NAP ${datasetId} [${diagnostics.join(' | ')}]`
+  );
 }
 
-async function downloadNapDatasetZip(datasetId, destZip, token) {
-  const ficheroId = await resolveNapFicheroId(datasetId, token);
-  console.log(`  Conjunto ${datasetId} -> ficheroId ${ficheroId}`);
+function isZipBuffer(buf) {
+  return buf.length > 100 && buf[0] === 0x50 && buf[1] === 0x4b;
+}
 
-  const candidateUrls = [
-    `${NAP_BASE}/Fichero/downloadLink/${ficheroId}`,
-    `${NAP_BASE}/Fichero/download/${ficheroId}`,
-  ];
+async function fetchZipFromUrl(rawUrl, destZip, token, fetchImpl) {
+  const resolvedUrl = new URL(rawUrl, NAP_ORIGIN).toString();
+  const isNapHost = new URL(resolvedUrl).hostname.endsWith('nap.transportes.gob.es');
 
-  for (const url of candidateUrls) {
-    const res = await fetch(url, {
+  const attempt = async (withApiKey) => {
+    const res = await fetchImpl(resolvedUrl, {
       headers: {
-        ApiKey: token,
-        Accept: 'application/octet-stream, application/zip, application/json, */*',
+        ...(withApiKey ? { ApiKey: token } : {}),
+        Accept: 'application/octet-stream, application/zip, */*',
       },
       redirect: 'follow',
     });
-    if (!res.ok) continue;
+    if (!res.ok) return { ok: false, status: res.status };
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (isZipBuffer(buf)) {
+      fs.writeFileSync(destZip, buf);
+      return { ok: true };
+    }
+    return { ok: false, status: res.status };
+  };
 
-    const ctype = (res.headers.get('content-type') || '').toLowerCase();
-    if (ctype.includes('application/json') || ctype.includes('text/plain')) {
-      const bodyText = (await res.text()).trim();
-      let downloadUrl = bodyText.replace(/^"|"$/g, '');
-      try {
-        const parsed = JSON.parse(bodyText);
-        downloadUrl = parsed.url || parsed.link || parsed.downloadLink || downloadUrl;
-      } catch {
-        // plain text URL
-      }
-      if (downloadUrl.startsWith('http')) {
-        const fileRes = await fetch(downloadUrl);
-        if (fileRes.ok) {
-          fs.writeFileSync(destZip, Buffer.from(await fileRes.arrayBuffer()));
-          return;
-        }
-      }
+  const first = await attempt(isNapHost);
+  if (first.ok) return true;
+  if (!isNapHost && (first.status === 401 || first.status === 403)) {
+    const retry = await attempt(true);
+    if (retry.ok) return true;
+  }
+  return false;
+}
+
+export async function downloadNapDatasetZip(datasetId, destZip, token, fetchImpl = fetch) {
+  const ficheroId = await resolveNapFicheroId(datasetId, token, fetchImpl);
+  console.log(`  Conjunto ${datasetId} -> ficheroId ${ficheroId}`);
+
+  const candidateEndpoints = [
+    // Oficial NAP API v2: GET /api/v2/fichero/{ficheroId}/descarga -> data.enlaceDescarga
+    `${NAP_V2_BASE}/fichero/${ficheroId}/descarga`,
+    // Fallbacks API v1
+    `${NAP_V1_BASE}/Fichero/downloadLink/${ficheroId}`,
+    `${NAP_V1_BASE}/Fichero/download/${ficheroId}`,
+  ];
+
+  for (const endpoint of candidateEndpoints) {
+    let res;
+    try {
+      res = await fetchImpl(endpoint, {
+        headers: {
+          ApiKey: token,
+          Accept: 'application/json, application/octet-stream, application/zip, */*',
+        },
+        redirect: 'follow',
+      });
+    } catch {
       continue;
     }
+    if (!res.ok) continue;
 
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > 100 && buf[0] === 0x50 && buf[1] === 0x4b) {
+    if (isZipBuffer(buf)) {
       fs.writeFileSync(destZip, buf);
       return;
+    }
+
+    const bodyText = buf.toString('utf8').trim();
+    if (!bodyText) continue;
+
+    let downloadUrl = bodyText.replace(/^"|"$/g, '');
+    try {
+      const parsed = JSON.parse(bodyText);
+      const payload = unwrapNapEnvelope(parsed);
+      downloadUrl =
+        payload?.enlaceDescarga ||
+        payload?.url ||
+        payload?.link ||
+        payload?.downloadLink ||
+        parsed?.enlaceDescarga ||
+        parsed?.url ||
+        parsed?.link ||
+        parsed?.downloadLink ||
+        downloadUrl;
+    } catch {
+      // Puede ser texto plano con URL
+    }
+
+    if (typeof downloadUrl === 'string' && (downloadUrl.startsWith('http') || downloadUrl.startsWith('/'))) {
+      const saved = await fetchZipFromUrl(downloadUrl, destZip, token, fetchImpl);
+      if (saved) return;
     }
   }
 
@@ -268,25 +437,25 @@ function buildScheduleTemplate({
   headsign,
   stationSeq,
   avgStopHopMin,
-  tripTimesList,
+  tripStartsMin,
+  repOffsets,
 }) {
   let firstDepartureMin = service === 'metro' || service === 'metro_ligero' ? 365 : 360;
   let lastDepartureMin = service === 'metro' || service === 'metro_ligero' ? 1525 : 1410;
   let headwayMin =
     service === 'metro' ? 5 : service === 'metro_ligero' ? 10 : service === 'cercanias' ? 20 : 90;
 
-  if (tripTimesList.length >= 2) {
-    const sortedStarts = tripTimesList
-      .map((t) => t.startMin)
-      .filter((m) => Number.isFinite(m))
-      .sort((a, b) => a - b);
-    if (sortedStarts.length >= 2) {
-      firstDepartureMin = Math.max(0, sortedStarts[0]);
-      lastDepartureMin = Math.min(1680, sortedStarts[sortedStarts.length - 1]);
+  if (tripStartsMin.length >= 2) {
+    const uniqueSortedStarts = [...new Set(tripStartsMin.filter((m) => Number.isFinite(m)))].sort(
+      (a, b) => a - b
+    );
+    if (uniqueSortedStarts.length >= 2) {
+      firstDepartureMin = Math.max(0, uniqueSortedStarts[0]);
+      lastDepartureMin = Math.min(1680, uniqueSortedStarts[uniqueSortedStarts.length - 1]);
       const diffs = [];
-      for (let i = 1; i < sortedStarts.length; i++) {
-        const d = sortedStarts[i] - sortedStarts[i - 1];
-        if (d >= 2 && d <= 180) diffs.push(d);
+      for (let i = 1; i < uniqueSortedStarts.length; i++) {
+        const d = uniqueSortedStarts[i] - uniqueSortedStarts[i - 1];
+        if (d >= 2 && d <= 240) diffs.push(d);
       }
       if (diffs.length > 0) {
         diffs.sort((a, b) => a - b);
@@ -295,10 +464,10 @@ function buildScheduleTemplate({
     }
   }
 
-  const rep = tripTimesList.find((t) => t.offsets.length === stationSeq.length);
+  const hasValidRep = Array.isArray(repOffsets) && repOffsets.length === stationSeq.length;
   const stopOffsets = stationSeq.map((stationId, idx) => ({
     stationId,
-    offsetMin: rep ? rep.offsets[idx] : Math.round(idx * avgStopHopMin),
+    offsetMin: hasValidRep ? repOffsets[idx] : Math.round(idx * avgStopHopMin),
   }));
 
   return {
@@ -315,36 +484,50 @@ function buildScheduleTemplate({
   };
 }
 
-function processGtfsZip(zipPath, mode, webIdLookup) {
+function downsampleShape(points, maxPoints = 120) {
+  if (!Array.isArray(points) || points.length <= maxPoints) return points;
+  const out = [points[0]];
+  const step = (points.length - 1) / (maxPoints - 1);
+  for (let i = 1; i < maxPoints - 1; i++) {
+    out.push(points[Math.round(i * step)]);
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
+export async function processGtfsZip(zipPath, mode, webIdLookup) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `gtfs-${mode}-`));
-  execSync(`unzip -oq "${zipPath}" -d "${tmpDir}"`);
+  try {
+    execSync(`unzip -oq "${zipPath}" -d "${tmpDir}"`);
+    const gtfsDir = findGtfsRootDir(tmpDir);
+    if (!gtfsDir) {
+      throw new Error(`El ZIP de ${mode} no contiene stops.txt y routes.txt`);
+    }
 
-  const stops = readCsv(path.join(tmpDir, 'stops.txt'));
-  const routes = readCsv(path.join(tmpDir, 'routes.txt'));
-  const trips = readCsv(path.join(tmpDir, 'trips.txt'));
-  const stopTimes = readCsv(path.join(tmpDir, 'stop_times.txt'));
+    const stops = readCsv(path.join(gtfsDir, 'stops.txt'));
+    const routes = readCsv(path.join(gtfsDir, 'routes.txt'));
 
-  const isMadridFixed = mode === 'metro' || mode === 'metro_ligero';
-  const idPrefix =
-    mode === 'metro'
-      ? 'MET'
-      : mode === 'metro_ligero'
-      ? 'ML'
-      : mode === 'cercanias'
-      ? 'REN-C'
-      : 'REN-LD';
+    const isMadridFixed = mode === 'metro' || mode === 'metro_ligero';
+    const idPrefix =
+      mode === 'metro'
+        ? 'MET'
+        : mode === 'metro_ligero'
+        ? 'ML'
+        : mode === 'cercanias'
+        ? 'REN-C'
+        : 'REN-LD';
 
-  const stations = [];
-  const stopToStationId = new Map();
+    const stations = [];
+    const stopToStationId = new Map();
+    const defaultService = mode === 'renfe_ld' ? 'media_distancia' : mode;
 
-  for (const s of stops) {
-    if (s.location_type === '1' || !s.parent_station) {
+    const registerStopAsStation = (s) => {
+      if (stopToStationId.has(s.stop_id)) return;
       const lat = Number(s.stop_lat);
       const lon = Number(s.stop_lon);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
       const sid = `${idPrefix}-${s.stop_id}`;
-      const wid = mode === 'metro' ? webIdLookup.get(normalizeName(s.stop_name)) : undefined;
-      const defaultService = mode === 'renfe_ld' ? 'media_distancia' : mode;
+      const wid = mode === 'metro' ? lookupMetroWebId(s.stop_name, webIdLookup) : undefined;
       const nucleo = isMadridFixed
         ? 'Madrid'
         : mode === 'renfe_ld'
@@ -362,189 +545,340 @@ function processGtfsZip(zipPath, mode, webIdLookup) {
         ...(wid ? { metroWebId: wid } : {}),
       });
       stopToStationId.set(s.stop_id, sid);
-    }
-  }
-  for (const s of stops) {
-    if (s.parent_station && stopToStationId.has(s.parent_station)) {
-      stopToStationId.set(s.stop_id, stopToStationId.get(s.parent_station));
-    }
-  }
+    };
 
-  const stopsByTrip = new Map();
-  for (const st of stopTimes) {
-    let arr = stopsByTrip.get(st.trip_id);
-    if (!arr) {
-      arr = [];
-      stopsByTrip.set(st.trip_id, arr);
-    }
-    arr.push(st);
-  }
-
-  const stationById = new Map(stations.map((s) => [s.id, s]));
-  const lines = [];
-  const schedules = [];
-  const seenLineKeys = new Set();
-
-  for (const r of routes) {
-    const serviceType = mode === 'renfe_ld' ? classifyRenfeLdMdService(r) : mode;
-    const code = normalizeLineCode(r.route_short_name || r.route_id, serviceType);
-    const routeTrips = trips.filter((t) => t.route_id === r.route_id);
-    if (routeTrips.length === 0) continue;
-
-    const dir0Trips = routeTrips.filter((t) => t.direction_id === '0' || !t.direction_id);
-    const dir1Trips = routeTrips.filter((t) => t.direction_id === '1');
-
-    const pickLongest = (list) => {
-      let best = null;
-      let bestLen = -1;
-      for (const t of list) {
-        const len = (stopsByTrip.get(t.trip_id) || []).length;
-        if (len > bestLen) {
-          bestLen = len;
-          best = t;
-        }
+    for (const s of stops) {
+      if (s.location_type === '1' || !s.parent_station) {
+        registerStopAsStation(s);
       }
-      return best;
-    };
-
-    const idaMaster = pickLongest(dir0Trips.length ? dir0Trips : routeTrips);
-    if (!idaMaster) continue;
-
-    const extractSeq = (trip) => {
-      const raw = [...(stopsByTrip.get(trip.trip_id) || [])].sort(
-        (a, b) => Number(a.stop_sequence) - Number(b.stop_sequence)
-      );
-      const seq = raw.map((st) => stopToStationId.get(st.stop_id)).filter(Boolean);
-      return seq.filter((id, idx) => idx === 0 || id !== seq[idx - 1]);
-    };
-
-    const uniqueIda = extractSeq(idaMaster);
-    if (uniqueIda.length < 2) continue;
-
-    const vueltaMaster = pickLongest(dir1Trips);
-    const uniqueVuelta = vueltaMaster ? extractSeq(vueltaMaster) : [...uniqueIda].reverse();
-
-    const firstSt = stationById.get(uniqueIda[0]);
-    const lastSt = stationById.get(uniqueIda[uniqueIda.length - 1]);
-    const nucleo = isMadridFixed
-      ? 'Madrid'
-      : mode === 'renfe_ld'
-      ? 'Corredor'
-      : firstSt?.nucleo || 'Corredor';
-
-    const dedupKey = isMadridFixed
-      ? `${idPrefix}-${code}`
-      : `${idPrefix}-${nucleo}-${code}-${uniqueIda[0]}-${uniqueIda[uniqueIda.length - 1]}`;
-    if (seenLineKeys.has(dedupKey)) continue;
-    seenLineKeys.add(dedupKey);
-
-    for (const sid of [...uniqueIda, ...uniqueVuelta]) {
-      const st = stationById.get(sid);
-      if (st && !st.services.includes(serviceType)) {
-        st.services.push(serviceType);
+    }
+    for (const s of stops) {
+      if (s.parent_station && stopToStationId.has(s.parent_station)) {
+        stopToStationId.set(s.stop_id, stopToStationId.get(s.parent_station));
+      } else if (!stopToStationId.has(s.stop_id)) {
+        registerStopAsStation(s);
       }
     }
 
-    const operatorName =
-      mode === 'metro'
-        ? 'Metro de Madrid'
-        : mode === 'metro_ligero'
-        ? 'Metro Ligero de Madrid'
-        : serviceType === 'alta_velocidad'
-        ? 'Renfe AVE / LD'
-        : serviceType === 'media_distancia'
-        ? 'Renfe Media Distancia'
-        : 'Renfe Cercanías';
+    // Stream trips.txt manteniendo solo metadatos ligeros de rutas conocidas
+    const routeIds = new Set(routes.map((r) => r.route_id));
+    const tripMeta = new Map();
+    const tripsByRoute = new Map();
 
-    const avgSpeedKmh =
-      serviceType === 'metro'
-        ? 35
-        : serviceType === 'metro_ligero'
-        ? 28
-        : serviceType === 'alta_velocidad'
-        ? 240
-        : serviceType === 'media_distancia'
-        ? 135
-        : 60;
-
-    lines.push({
-      id: dedupKey,
-      code,
-      name: r.route_long_name || `${firstSt?.name ?? ''} – ${lastSt?.name ?? ''}`,
-      service: serviceType,
-      nucleo,
-      operator: operatorName,
-      directionIdaLabel: lastSt?.name ?? 'Ida',
-      directionVueltaLabel: firstSt?.name ?? 'Vuelta',
-      stationsIda: uniqueIda,
-      stationsVuelta: uniqueVuelta,
-      shapeIda: uniqueIda
-        .map((id) => {
-          const s = stationById.get(id);
-          return s ? [s.lat, s.lon] : null;
-        })
-        .filter(Boolean),
-      shapeVuelta: uniqueVuelta
-        .map((id) => {
-          const s = stationById.get(id);
-          return s ? [s.lat, s.lon] : null;
-        })
-        .filter(Boolean),
-      avgSpeedKmh,
+    await streamCsv(path.join(gtfsDir, 'trips.txt'), (cols, idx) => {
+      const routeId = cols[idx.route_id] ?? '';
+      const tripId = cols[idx.trip_id] ?? '';
+      if (!tripId || !routeIds.has(routeId)) return;
+      const directionId = cols[idx.direction_id] ?? '';
+      const shapeId = idx.shape_id !== undefined ? cols[idx.shape_id] ?? '' : '';
+      const meta = { routeId, directionId, shapeId };
+      tripMeta.set(tripId, meta);
+      let arr = tripsByRoute.get(routeId);
+      if (!arr) {
+        arr = [];
+        tripsByRoute.set(routeId, arr);
+      }
+      arr.push(tripId);
     });
 
-    const extractTripTiming = (tripList) =>
-      tripList
-        .slice(0, 120)
-        .map((t) => {
-          const rows = [...(stopsByTrip.get(t.trip_id) || [])].sort(
-            (a, b) => Number(a.stop_sequence) - Number(b.stop_sequence)
-          );
-          if (rows.length === 0) return null;
-          const startMin = parseGtfsTimeToMin(rows[0].departure_time || rows[0].arrival_time);
-          if (startMin === null) return null;
-          const offsets = [];
-          let lastSid = null;
-          for (const row of rows) {
-            const sid = stopToStationId.get(row.stop_id);
-            if (!sid || sid === lastSid) continue;
-            lastSid = sid;
-            const curMin = parseGtfsTimeToMin(row.departure_time || row.arrival_time);
-            offsets.push(curMin !== null ? Math.max(0, curMin - startMin) : offsets.length * 2);
-          }
-          return { startMin, offsets };
+    // Pass 1 streaming sobre stop_times.txt: contar paradas y primer minuto por trip
+    const tripStats = new Map();
+    const stopTimesPath = path.join(gtfsDir, 'stop_times.txt');
+
+    await streamCsv(stopTimesPath, (cols, idx) => {
+      const tripId = cols[idx.trip_id] ?? '';
+      if (!tripMeta.has(tripId)) return;
+      const stopId = cols[idx.stop_id] ?? '';
+      if (!stopToStationId.has(stopId)) return;
+
+      const seq = Number(cols[idx.stop_sequence] ?? 0);
+      const depStr =
+        (idx.departure_time !== undefined ? cols[idx.departure_time] : '') ||
+        (idx.arrival_time !== undefined ? cols[idx.arrival_time] : '');
+      const depMin = parseGtfsTimeToMin(depStr);
+
+      let stat = tripStats.get(tripId);
+      if (!stat) {
+        stat = { count: 1, minSeq: seq, firstMin: depMin };
+        tripStats.set(tripId, stat);
+      } else {
+        stat.count++;
+        if (seq < stat.minSeq || (stat.firstMin === null && depMin !== null)) {
+          if (seq < stat.minSeq) stat.minSeq = seq;
+          if (depMin !== null) stat.firstMin = depMin;
+        }
+      }
+    });
+
+    // Elegir únicamente trips maestros (1 ida + 1 vuelta por ruta) para Pass 2
+    const routeMasterPlan = [];
+    const selectedTripIds = new Set();
+    const selectedShapeIds = new Set();
+
+    const pickLongestTripId = (tripIdList) => {
+      let bestId = null;
+      let bestCount = -1;
+      for (const tid of tripIdList) {
+        const st = tripStats.get(tid);
+        const count = st?.count ?? 0;
+        if (count > bestCount || (count === bestCount && st?.firstMin !== null)) {
+          bestCount = count;
+          bestId = tid;
+        }
+      }
+      return bestCount >= 2 ? bestId : null;
+    };
+
+    for (const r of routes) {
+      const routeTripIds = tripsByRoute.get(r.route_id);
+      if (!routeTripIds || routeTripIds.length === 0) continue;
+
+      const dir0 = [];
+      const dir1 = [];
+      for (const tid of routeTripIds) {
+        const d = tripMeta.get(tid)?.directionId;
+        if (d === '1') dir1.push(tid);
+        else dir0.push(tid);
+      }
+
+      const idaTripList = dir0.length > 0 ? dir0 : routeTripIds;
+      const idaMasterId = pickLongestTripId(idaTripList);
+      if (!idaMasterId) continue;
+
+      const vueltaMasterId = pickLongestTripId(dir1);
+
+      selectedTripIds.add(idaMasterId);
+      const idaShape = tripMeta.get(idaMasterId)?.shapeId;
+      if (idaShape) selectedShapeIds.add(idaShape);
+
+      if (vueltaMasterId) {
+        selectedTripIds.add(vueltaMasterId);
+        const vueltaShape = tripMeta.get(vueltaMasterId)?.shapeId;
+        if (vueltaShape) selectedShapeIds.add(vueltaShape);
+      }
+
+      routeMasterPlan.push({
+        route: r,
+        idaTripList,
+        dir1,
+        idaMasterId,
+        vueltaMasterId,
+      });
+    }
+
+    // Pass 2 streaming sobre stop_times.txt: solo filas de trips maestros
+    const masterRowsByTrip = new Map();
+    await streamCsv(stopTimesPath, (cols, idx) => {
+      const tripId = cols[idx.trip_id] ?? '';
+      if (!selectedTripIds.has(tripId)) return;
+      let arr = masterRowsByTrip.get(tripId);
+      if (!arr) {
+        arr = [];
+        masterRowsByTrip.set(tripId, arr);
+      }
+      arr.push({
+        stop_id: cols[idx.stop_id] ?? '',
+        stop_sequence: Number(cols[idx.stop_sequence] ?? 0),
+        departure_time: idx.departure_time !== undefined ? cols[idx.departure_time] : '',
+        arrival_time: idx.arrival_time !== undefined ? cols[idx.arrival_time] : '',
+      });
+    });
+
+    // Opcional: leer shapes.txt solo para shapes de los maestros
+    const shapePointsById = new Map();
+    const shapesPath = path.join(gtfsDir, 'shapes.txt');
+    if (selectedShapeIds.size > 0 && fs.existsSync(shapesPath)) {
+      await streamCsv(shapesPath, (cols, idx) => {
+        const shapeId = cols[idx.shape_id] ?? '';
+        if (!selectedShapeIds.has(shapeId)) return;
+        const lat = Number(cols[idx.shape_pt_lat]);
+        const lon = Number(cols[idx.shape_pt_lon]);
+        const seq = Number(cols[idx.shape_pt_sequence] ?? 0);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+        let arr = shapePointsById.get(shapeId);
+        if (!arr) {
+          arr = [];
+          shapePointsById.set(shapeId, arr);
+        }
+        arr.push({ seq, lat, lon });
+      });
+    }
+
+    const stationById = new Map(stations.map((s) => [s.id, s]));
+    const lines = [];
+    const schedules = [];
+    const seenLineKeys = new Set();
+
+    const extractMasterSeqAndOffsets = (tripId, avgHop) => {
+      const raw = [...(masterRowsByTrip.get(tripId) || [])].sort(
+        (a, b) => a.stop_sequence - b.stop_sequence
+      );
+      if (raw.length === 0) return { seq: [], offsets: [] };
+      const startMin = parseGtfsTimeToMin(raw[0].departure_time || raw[0].arrival_time);
+      const seq = [];
+      const offsets = [];
+      let lastSid = null;
+      for (const row of raw) {
+        const sid = stopToStationId.get(row.stop_id);
+        if (!sid || sid === lastSid) continue;
+        lastSid = sid;
+        seq.push(sid);
+        const curMin = parseGtfsTimeToMin(row.departure_time || row.arrival_time);
+        offsets.push(
+          startMin !== null && curMin !== null
+            ? Math.max(0, curMin - startMin)
+            : Math.round(offsets.length * avgHop)
+        );
+      }
+      return { seq, offsets };
+    };
+
+    const buildShapeCoords = (tripId, fallbackSeq) => {
+      const shapeId = tripId ? tripMeta.get(tripId)?.shapeId : '';
+      const rawPts = shapeId ? shapePointsById.get(shapeId) : null;
+      if (rawPts && rawPts.length >= 2) {
+        const sorted = [...rawPts].sort((a, b) => a.seq - b.seq);
+        return downsampleShape(
+          sorted.map((p) => [Number(p.lat.toFixed(5)), Number(p.lon.toFixed(5))]),
+          120
+        );
+      }
+      return fallbackSeq
+        .map((id) => {
+          const s = stationById.get(id);
+          return s ? [s.lat, s.lon] : null;
         })
         .filter(Boolean);
+    };
 
-    const avgHop = serviceType === 'metro' ? 2.1 : serviceType === 'metro_ligero' ? 2.3 : 4.5;
-    schedules.push(
-      buildScheduleTemplate({
-        id: `${dedupKey}-IDA`,
-        trainPrefix: code,
-        lineId: dedupKey,
+    for (const plan of routeMasterPlan) {
+      const { route: r, idaTripList, dir1, idaMasterId, vueltaMasterId } = plan;
+      const serviceType = mode === 'renfe_ld' ? classifyRenfeLdMdService(r) : mode;
+      const code = normalizeLineCode(r.route_short_name || r.route_id, serviceType);
+      const avgHop = serviceType === 'metro' ? 2.1 : serviceType === 'metro_ligero' ? 2.3 : 4.5;
+
+      const idaExtracted = extractMasterSeqAndOffsets(idaMasterId, avgHop);
+      if (idaExtracted.seq.length < 2) continue;
+
+      const vueltaExtracted = vueltaMasterId
+        ? extractMasterSeqAndOffsets(vueltaMasterId, avgHop)
+        : { seq: [], offsets: [] };
+
+      const uniqueIda = idaExtracted.seq;
+      const uniqueVuelta =
+        vueltaExtracted.seq.length >= 2 ? vueltaExtracted.seq : [...uniqueIda].reverse();
+      const vueltaOffsets =
+        vueltaExtracted.seq.length >= 2
+          ? vueltaExtracted.offsets
+          : uniqueVuelta.map((_, idx) => Math.round(idx * avgHop));
+
+      const firstSt = stationById.get(uniqueIda[0]);
+      const lastSt = stationById.get(uniqueIda[uniqueIda.length - 1]);
+      const nucleo = isMadridFixed
+        ? 'Madrid'
+        : mode === 'renfe_ld'
+        ? 'Corredor'
+        : firstSt?.nucleo || 'Corredor';
+
+      const dedupKey = isMadridFixed
+        ? `${idPrefix}-${code}`
+        : `${idPrefix}-${nucleo}-${code}-${uniqueIda[0]}-${uniqueIda[uniqueIda.length - 1]}`;
+      if (seenLineKeys.has(dedupKey)) continue;
+      seenLineKeys.add(dedupKey);
+
+      for (const sid of [...uniqueIda, ...uniqueVuelta]) {
+        const st = stationById.get(sid);
+        if (st && !st.services.includes(serviceType)) {
+          st.services.push(serviceType);
+        }
+      }
+
+      const operatorName =
+        mode === 'metro'
+          ? 'Metro de Madrid'
+          : mode === 'metro_ligero'
+          ? 'Metro Ligero de Madrid'
+          : serviceType === 'alta_velocidad'
+          ? 'Renfe AVE / LD'
+          : serviceType === 'media_distancia'
+          ? 'Renfe Media Distancia'
+          : 'Renfe Cercanías';
+
+      const avgSpeedKmh =
+        serviceType === 'metro'
+          ? 35
+          : serviceType === 'metro_ligero'
+          ? 28
+          : serviceType === 'alta_velocidad'
+          ? 240
+          : serviceType === 'media_distancia'
+          ? 135
+          : 60;
+
+      lines.push({
+        id: dedupKey,
+        code,
+        name: r.route_long_name || `${firstSt?.name ?? ''} – ${lastSt?.name ?? ''}`,
         service: serviceType,
-        direction: 'ida',
-        headsign: lastSt?.name ?? 'Destino',
-        stationSeq: uniqueIda,
-        avgStopHopMin: avgHop,
-        tripTimesList: extractTripTiming(dir0Trips.length ? dir0Trips : routeTrips),
-      }),
-      buildScheduleTemplate({
-        id: `${dedupKey}-VUELTA`,
-        trainPrefix: code,
-        lineId: dedupKey,
-        service: serviceType,
-        direction: 'vuelta',
-        headsign: firstSt?.name ?? 'Origen',
-        stationSeq: uniqueVuelta,
-        avgStopHopMin: avgHop,
-        tripTimesList: extractTripTiming(dir1Trips),
-      })
-    );
+        nucleo,
+        operator: operatorName,
+        directionIdaLabel: lastSt?.name ?? 'Ida',
+        directionVueltaLabel: firstSt?.name ?? 'Vuelta',
+        stationsIda: uniqueIda,
+        stationsVuelta: uniqueVuelta,
+        shapeIda: buildShapeCoords(idaMasterId, uniqueIda),
+        shapeVuelta: buildShapeCoords(vueltaMasterId, uniqueVuelta),
+        avgSpeedKmh,
+      });
+
+      const idaStarts = idaTripList
+        .map((tid) => tripStats.get(tid)?.firstMin)
+        .filter((m) => Number.isFinite(m));
+      const vueltaStarts = dir1
+        .map((tid) => tripStats.get(tid)?.firstMin)
+        .filter((m) => Number.isFinite(m));
+
+      schedules.push(
+        buildScheduleTemplate({
+          id: `${dedupKey}-IDA`,
+          trainPrefix: code,
+          lineId: dedupKey,
+          service: serviceType,
+          direction: 'ida',
+          headsign: lastSt?.name ?? 'Destino',
+          stationSeq: uniqueIda,
+          avgStopHopMin: avgHop,
+          tripStartsMin: idaStarts,
+          repOffsets: idaExtracted.offsets,
+        }),
+        buildScheduleTemplate({
+          id: `${dedupKey}-VUELTA`,
+          trainPrefix: code,
+          lineId: dedupKey,
+          service: serviceType,
+          direction: 'vuelta',
+          headsign: firstSt?.name ?? 'Origen',
+          stationSeq: uniqueVuelta,
+          avgStopHopMin: avgHop,
+          tripStartsMin: vueltaStarts,
+          repOffsets: vueltaOffsets,
+        })
+      );
+    }
+
+    // Filtrar estaciones que quedaron sin líneas activas en el feed
+    const usedStationIds = new Set();
+    for (const line of lines) {
+      for (const sid of line.stationsIda) usedStationIds.add(sid);
+      for (const sid of line.stationsVuelta) usedStationIds.add(sid);
+    }
+    const activeStations =
+      usedStationIds.size > 0 ? stations.filter((s) => usedStationIds.has(s.id)) : stations;
+
+    return { stations: activeStations, lines, schedules };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-
-  fs.rmSync(tmpDir, { recursive: true, force: true });
-  return { stations, lines, schedules };
 }
 
 function stripServicesFromStations(stations, servicesToRemove) {
@@ -593,7 +927,7 @@ async function main() {
   let updatedIdsCount = 0;
   for (const st of current.stations) {
     if (st.services.includes('metro')) {
-      const matched = webIdLookup.get(normalizeName(st.name));
+      const matched = lookupMetroWebId(st.name, webIdLookup);
       if (matched && st.metroWebId !== matched) {
         st.metroWebId = matched;
         updatedIdsCount++;
@@ -651,87 +985,108 @@ async function main() {
     }
   }
 
+  let updatedAnyFeed = false;
+
   if (metroZip) {
-    const metroData = processGtfsZip(metroZip, 'metro', webIdLookup);
-    current.stations = [
-      ...stripServicesFromStations(current.stations, ['metro']),
-      ...metroData.stations,
-    ];
-    current.lines = [...current.lines.filter((l) => l.service !== 'metro'), ...metroData.lines];
-    current.schedules = [
-      ...current.schedules.filter((sc) => sc.service !== 'metro'),
-      ...metroData.schedules,
-    ];
-    console.log(`Metro actualizado: ${metroData.stations.length} est., ${metroData.lines.length} líneas.`);
+    const metroData = await processGtfsZip(metroZip, 'metro', webIdLookup);
+    if (metroData.lines.length > 0) {
+      current.stations = [
+        ...stripServicesFromStations(current.stations, ['metro']),
+        ...metroData.stations,
+      ];
+      current.lines = [...current.lines.filter((l) => l.service !== 'metro'), ...metroData.lines];
+      current.schedules = [
+        ...current.schedules.filter((sc) => sc.service !== 'metro'),
+        ...metroData.schedules,
+      ];
+      updatedAnyFeed = true;
+      console.log(`Metro actualizado: ${metroData.stations.length} est., ${metroData.lines.length} líneas.`);
+    }
   }
 
   if (mlZip) {
-    const mlData = processGtfsZip(mlZip, 'metro_ligero', webIdLookup);
-    current.stations = [
-      ...stripServicesFromStations(current.stations, ['metro_ligero']),
-      ...mlData.stations,
-    ];
-    current.lines = [
-      ...current.lines.filter((l) => l.service !== 'metro_ligero'),
-      ...mlData.lines,
-    ];
-    current.schedules = [
-      ...current.schedules.filter((sc) => sc.service !== 'metro_ligero'),
-      ...mlData.schedules,
-    ];
-    console.log(
-      `Metro Ligero actualizado: ${mlData.stations.length} est., ${mlData.lines.length} líneas.`
-    );
+    const mlData = await processGtfsZip(mlZip, 'metro_ligero', webIdLookup);
+    if (mlData.lines.length > 0) {
+      current.stations = [
+        ...stripServicesFromStations(current.stations, ['metro_ligero']),
+        ...mlData.stations,
+      ];
+      current.lines = [
+        ...current.lines.filter((l) => l.service !== 'metro_ligero'),
+        ...mlData.lines,
+      ];
+      current.schedules = [
+        ...current.schedules.filter((sc) => sc.service !== 'metro_ligero'),
+        ...mlData.schedules,
+      ];
+      updatedAnyFeed = true;
+      console.log(
+        `Metro Ligero actualizado: ${mlData.stations.length} est., ${mlData.lines.length} líneas.`
+      );
+    }
   }
 
   if (cercaniasZip) {
-    const cercData = processGtfsZip(cercaniasZip, 'cercanias', webIdLookup);
-    current.stations = [
-      ...stripServicesFromStations(current.stations, ['cercanias']),
-      ...cercData.stations,
-    ];
-    current.lines = [
-      ...current.lines.filter((l) => l.service !== 'cercanias'),
-      ...cercData.lines,
-    ];
-    current.schedules = [
-      ...current.schedules.filter((sc) => sc.service !== 'cercanias'),
-      ...cercData.schedules,
-    ];
-    console.log(
-      `Renfe Cercanías actualizado: ${cercData.stations.length} est., ${cercData.lines.length} líneas.`
-    );
+    const cercData = await processGtfsZip(cercaniasZip, 'cercanias', webIdLookup);
+    if (cercData.lines.length > 0) {
+      current.stations = [
+        ...stripServicesFromStations(current.stations, ['cercanias']),
+        ...cercData.stations,
+      ];
+      current.lines = [
+        ...current.lines.filter((l) => l.service !== 'cercanias'),
+        ...cercData.lines,
+      ];
+      current.schedules = [
+        ...current.schedules.filter((sc) => sc.service !== 'cercanias'),
+        ...cercData.schedules,
+      ];
+      updatedAnyFeed = true;
+      console.log(
+        `Renfe Cercanías actualizado: ${cercData.stations.length} est., ${cercData.lines.length} líneas.`
+      );
+    }
   }
 
   if (ldZip) {
-    const ldData = processGtfsZip(ldZip, 'renfe_ld', webIdLookup);
-    current.stations = [
-      ...stripServicesFromStations(current.stations, ['media_distancia', 'alta_velocidad']),
-      ...ldData.stations,
-    ];
-    current.lines = [
-      ...current.lines.filter(
-        (l) => l.service !== 'media_distancia' && l.service !== 'alta_velocidad'
-      ),
-      ...ldData.lines,
-    ];
-    current.schedules = [
-      ...current.schedules.filter(
-        (sc) => sc.service !== 'media_distancia' && sc.service !== 'alta_velocidad'
-      ),
-      ...ldData.schedules,
-    ];
-    console.log(
-      `Renfe MD/LD/AVE actualizado: ${ldData.stations.length} est., ${ldData.lines.length} líneas.`
-    );
+    const ldData = await processGtfsZip(ldZip, 'renfe_ld', webIdLookup);
+    if (ldData.lines.length > 0) {
+      current.stations = [
+        ...stripServicesFromStations(current.stations, ['media_distancia', 'alta_velocidad']),
+        ...ldData.stations,
+      ];
+      current.lines = [
+        ...current.lines.filter(
+          (l) => l.service !== 'media_distancia' && l.service !== 'alta_velocidad'
+        ),
+        ...ldData.lines,
+      ];
+      current.schedules = [
+        ...current.schedules.filter(
+          (sc) => sc.service !== 'media_distancia' && sc.service !== 'alta_velocidad'
+        ),
+        ...ldData.schedules,
+      ];
+      updatedAnyFeed = true;
+      console.log(
+        `Renfe MD/LD/AVE actualizado: ${ldData.stations.length} est., ${ldData.lines.length} líneas.`
+      );
+    }
   }
 
-  current.version = `2026.12.${Date.now()}`;
-  current.generatedAt = new Date().toISOString();
-  fs.writeFileSync(staticPath, JSON.stringify(current));
+  if (updatedAnyFeed || updatedIdsCount > 0) {
+    current.version = `2026.12.${Date.now()}`;
+    current.generatedAt = new Date().toISOString();
+    fs.writeFileSync(staticPath, JSON.stringify(current));
+  }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMainModule =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMainModule) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
