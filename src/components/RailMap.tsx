@@ -6,14 +6,19 @@ import type {
   ActiveTrainDetail,
   DetailView,
   Direction,
+  MapPickMode,
+  PlannedItinerary,
   RailLine,
   RailStation,
+  RoutePoint,
   RtVehiclePosition,
+  ServiceFilter,
 } from '../types/rail';
 import { SERVICE_BG_CLASS, SERVICE_COLORS, SERVICE_LABELS } from '../utils/geo';
 
 interface RailMapProps {
   theme: ThemeMode;
+  serviceFilter: ServiceFilter;
   visibleStations: RailStation[];
   allStations: RailStation[];
   activeLine: RailLine | null;
@@ -26,9 +31,16 @@ interface RailMapProps {
   userLocation: { lat: number; lon: number } | null;
   mobileSheetBottomPadding: number;
   centerTrigger: number;
+  isRouteMode?: boolean;
+  mapPickMode?: MapPickMode;
+  plannedOrigin?: RoutePoint | null;
+  plannedDestination?: RoutePoint | null;
+  selectedItinerary?: PlannedItinerary | null;
   onSelectStation: (stationId: string) => void;
   onSelectLineStation?: (stationId: string) => void;
   onSelectTrain: (tripId: string) => void;
+  onPickMapPoint?: (lat: number, lon: number, station?: RailStation) => void;
+  onCancelMapPick?: () => void;
 }
 
 function offsetLatLon(
@@ -65,12 +77,12 @@ function buildTrainDivIcon(color: string, bearing = 0, isDark: boolean): L.DivIc
   });
 }
 
-function buildBadgePinIcon(label: 'A' | 'B', isDark: boolean): L.DivIcon {
+function buildBadgePinIcon(label: string, isDark: boolean): L.DivIcon {
   const bg = isDark ? '#ffffff' : '#0a0a0a';
   const fg = isDark ? '#0a0a0a' : '#ffffff';
   const border = isDark ? '#0a0a0a' : '#ffffff';
   return L.divIcon({
-    html: `<div style="width:28px;height:28px;border-radius:9999px;background:${bg};color:${fg};border:2px solid ${border};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 4px 10px rgba(0,0,0,0.28);font-family:var(--font-mono);">${label}</div>`,
+    html: `<div style="width:28px;height:28px;border-radius:9999px;background:${bg};color:${fg};border:2px solid ${border};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;box-shadow:0 4px 10px rgba(0,0,0,0.28);font-family:var(--font-mono);">${label}</div>`,
     className: '',
     iconSize: [28, 28],
     iconAnchor: [14, 14],
@@ -79,6 +91,7 @@ function buildBadgePinIcon(label: 'A' | 'B', isDark: boolean): L.DivIcon {
 
 export const RailMap: React.FC<RailMapProps> = ({
   theme,
+  serviceFilter,
   visibleStations,
   allStations,
   activeLine,
@@ -91,9 +104,16 @@ export const RailMap: React.FC<RailMapProps> = ({
   userLocation,
   mobileSheetBottomPadding,
   centerTrigger,
+  isRouteMode = false,
+  mapPickMode = 'none',
+  plannedOrigin = null,
+  plannedDestination = null,
+  selectedItinerary = null,
   onSelectStation,
   onSelectLineStation,
   onSelectTrain,
+  onPickMapPoint,
+  onCancelMapPick,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -168,6 +188,21 @@ export const RailMap: React.FC<RailMapProps> = ({
 
     tileLayerRef.current = layer;
   }, [isDark]);
+
+  // Handle interactive map clicking when selecting route origin/destination on map
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || mapPickMode === 'none' || !onPickMapPoint) return;
+
+    const handleMapClick = (e: L.LeafletMouseEvent) => {
+      onPickMapPoint(e.latlng.lat, e.latlng.lng);
+    };
+
+    map.on('click', handleMapClick);
+    return () => {
+      map.off('click', handleMapClick);
+    };
+  }, [mapPickMode, onPickMapPoint]);
 
   // Render isolated line/train route AND stations
   useEffect(() => {
@@ -329,12 +364,157 @@ export const RailMap: React.FC<RailMapProps> = ({
       return;
     }
 
+    // Door-to-door route planner overlay (Cómo llegar)
+    if (isRouteMode && detailView.type === 'none') {
+      const walkColor = isDark ? '#e5e5e5' : '#262626';
+      let transferIdx = 0;
+
+      if (selectedItinerary) {
+        selectedItinerary.legs.forEach((leg, idx) => {
+          if (leg.type === 'walk') {
+            const pts: [number, number][] = [leg.fromCoords, leg.toCoords];
+            L.polyline(pts, {
+              color: haloColor,
+              weight: 7,
+              opacity: 0.8,
+              lineCap: 'round',
+            }).addTo(routesLayer);
+
+            L.polyline(pts, {
+              color: walkColor,
+              weight: 3.5,
+              opacity: 0.95,
+              dashArray: '6, 8',
+              lineCap: 'round',
+            }).addTo(routesLayer);
+            return;
+          }
+
+          const color = SERVICE_COLORS[leg.service];
+          L.polyline(leg.pathCoords, {
+            color: haloColor,
+            weight: 9,
+            opacity: 0.9,
+            lineCap: 'round',
+          }).addTo(routesLayer);
+
+          L.polyline(leg.pathCoords, {
+            color,
+            weight: 5.5,
+            opacity: 1,
+            lineCap: 'round',
+          }).addTo(routesLayer);
+
+          const boardSt = stationLookup.get(leg.boardStationId);
+          const alightSt = stationLookup.get(leg.alightStationId);
+          const isTransferBoard =
+            idx > 0 && selectedItinerary.legs.slice(0, idx).some((l) => l.type === 'transit');
+
+          if (boardSt) {
+            if (isTransferBoard) {
+              transferIdx++;
+              L.marker([boardSt.lat, boardSt.lon], {
+                icon: buildBadgePinIcon(`T${transferIdx}`, isDark),
+                zIndexOffset: 650,
+              })
+                .bindTooltip(`Transbordo en ${boardSt.name} · ${leg.lineCode}`, {
+                  direction: 'top',
+                  offset: [0, -10],
+                })
+                .addTo(stationsLayer);
+            } else {
+              L.circleMarker([boardSt.lat, boardSt.lon], {
+                radius: 7,
+                color: haloColor,
+                weight: 2.5,
+                fillColor: color,
+                fillOpacity: 1,
+              })
+                .bindTooltip(`Subir en ${boardSt.name} · ${leg.lineCode}`, {
+                  direction: 'top',
+                  offset: [0, -6],
+                })
+                .addTo(stationsLayer);
+            }
+          }
+
+          if (alightSt) {
+            L.circleMarker([alightSt.lat, alightSt.lon], {
+              radius: 7,
+              color: haloColor,
+              weight: 2.5,
+              fillColor: color,
+              fillOpacity: 1,
+            })
+              .bindTooltip(`Bajar en ${alightSt.name} · ${leg.lineCode}`, {
+                direction: 'top',
+                offset: [0, -6],
+              })
+              .addTo(stationsLayer);
+          }
+        });
+      }
+
+      if (plannedOrigin) {
+        L.marker([plannedOrigin.lat, plannedOrigin.lon], {
+          icon: buildBadgePinIcon('O', isDark),
+          zIndexOffset: 800,
+        })
+          .bindTooltip(`Origen: ${plannedOrigin.label}`, {
+            direction: 'top',
+            offset: [0, -10],
+          })
+          .addTo(stationsLayer);
+      }
+
+      if (plannedDestination) {
+        L.marker([plannedDestination.lat, plannedDestination.lon], {
+          icon: buildBadgePinIcon('D', isDark),
+          zIndexOffset: 800,
+        })
+          .bindTooltip(`Destino: ${plannedDestination.label}`, {
+            direction: 'top',
+            offset: [0, -10],
+          })
+          .addTo(stationsLayer);
+      }
+
+      // If no itinerary yet (user picking points), show Madrid stations softly for reference
+      if (!selectedItinerary) {
+        for (const st of visibleStations) {
+          if (st.nucleo !== 'Madrid') continue;
+          const primaryService =
+            serviceFilter !== 'all' && st.services.includes(serviceFilter)
+              ? serviceFilter
+              : st.services[0] ?? 'cercanias';
+          const color = SERVICE_COLORS[primaryService];
+          const marker = L.circleMarker([st.lat, st.lon], {
+            radius: 4.5,
+            color: haloColor,
+            weight: 1.5,
+            fillColor: color,
+            fillOpacity: 0.75,
+          }).addTo(stationsLayer);
+          marker.bindTooltip(`${st.name}`, { direction: 'top', offset: [0, -5] });
+          marker.on('click', () => {
+            if (mapPickMode !== 'none' && onPickMapPoint) {
+              onPickMapPoint(st.lat, st.lon, st);
+            }
+          });
+        }
+      }
+      return;
+    }
+
     // Normal view (or station detail): show ONLY filtered stations, NO global routes
     const selectedStationId =
       detailView.type === 'station' ? detailView.stationId : null;
 
     for (const st of visibleStations) {
-      const primaryService = st.services[0] ?? 'cercanias';
+      const primaryService =
+        serviceFilter !== 'all' && st.services.includes(serviceFilter)
+          ? serviceFilter
+          : st.services[0] ?? 'cercanias';
       const color = SERVICE_COLORS[primaryService];
       const isSelected = st.id === selectedStationId;
 
@@ -362,10 +542,17 @@ export const RailMap: React.FC<RailMapProps> = ({
         direction: 'top',
         offset: [0, -6],
       });
-      marker.on('click', () => onSelectStation(st.id));
+      marker.on('click', () => {
+        if (mapPickMode !== 'none' && onPickMapPoint) {
+          onPickMapPoint(st.lat, st.lon, st);
+        } else {
+          onSelectStation(st.id);
+        }
+      });
     }
   }, [
     visibleStations,
+    serviceFilter,
     activeLine,
     activeDirection,
     activeTrain,
@@ -373,9 +560,15 @@ export const RailMap: React.FC<RailMapProps> = ({
     tripFromId,
     tripToId,
     isDark,
+    isRouteMode,
+    mapPickMode,
+    plannedOrigin,
+    plannedDestination,
+    selectedItinerary,
     stationLookup,
     onSelectStation,
     onSelectLineStation,
+    onPickMapPoint,
   ]);
 
   // Render live/active vehicle markers in isolated line or train views
@@ -494,6 +687,34 @@ export const RailMap: React.FC<RailMapProps> = ({
       return;
     }
 
+    if (isRouteMode && detailView.type === 'none') {
+      const routePts: [number, number][] = [];
+      if (plannedOrigin) routePts.push([plannedOrigin.lat, plannedOrigin.lon]);
+      if (plannedDestination) routePts.push([plannedDestination.lat, plannedDestination.lon]);
+      if (selectedItinerary) {
+        for (const leg of selectedItinerary.legs) {
+          if (leg.type === 'walk') {
+            routePts.push(leg.fromCoords, leg.toCoords);
+          } else {
+            routePts.push(...leg.pathCoords);
+          }
+        }
+      }
+      if (routePts.length >= 2) {
+        map.fitBounds(L.latLngBounds(routePts), {
+          paddingTopLeft: [32, padTop],
+          paddingBottomRight: [32, padBottom],
+          maxZoom: 15,
+          animate: true,
+        });
+      } else if (routePts.length === 1) {
+        map.flyTo(routePts[0], 14, { duration: 0.4 });
+      } else if (map.getZoom() < 10) {
+        map.flyTo([40.4168, -3.7038], 12, { duration: 0.45 });
+      }
+      return;
+    }
+
     if (centerTrigger > 0 && visibleStations.length > 0) {
       const bounds = L.latLngBounds(visibleStations.map((s) => [s.lat, s.lon]));
       map.fitBounds(bounds, {
@@ -511,6 +732,10 @@ export const RailMap: React.FC<RailMapProps> = ({
     mobileSheetBottomPadding,
     stationLookup,
     visibleStations,
+    isRouteMode,
+    plannedOrigin,
+    plannedDestination,
+    selectedItinerary,
   ]);
 
   const handleZoomIn = () => mapRef.current?.zoomIn();
@@ -541,6 +766,21 @@ export const RailMap: React.FC<RailMapProps> = ({
         return;
       }
     }
+    if (isRouteMode && selectedItinerary) {
+      const pts: [number, number][] = [];
+      for (const leg of selectedItinerary.legs) {
+        if (leg.type === 'walk') pts.push(leg.fromCoords, leg.toCoords);
+        else pts.push(...leg.pathCoords);
+      }
+      if (pts.length >= 2) {
+        map.fitBounds(L.latLngBounds(pts), {
+          paddingTopLeft: [32, padTop],
+          paddingBottomRight: [32, padBottom],
+          maxZoom: 15,
+        });
+        return;
+      }
+    }
     if (visibleStations.length > 0) {
       map.fitBounds(L.latLngBounds(visibleStations.map((s) => [s.lat, s.lon])), {
         paddingTopLeft: [32, padTop],
@@ -553,15 +793,48 @@ export const RailMap: React.FC<RailMapProps> = ({
   };
 
   return (
-    <div className="relative h-full w-full select-none">
-      <div ref={containerRef} className="h-full w-full z-0" aria-label="Mapa ferroviario de España" />
+    <div
+      className={`relative h-full w-full select-none ${
+        mapPickMode !== 'none' ? 'map-pick-active' : ''
+      }`}
+    >
+      <div
+        ref={containerRef}
+        className="h-full w-full z-0"
+        aria-label="Mapa ferroviario de España"
+      />
+
+      {mapPickMode !== 'none' && (
+        <div className="pointer-events-auto absolute bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 rounded-2xl border border-neutral-900 dark:border-white bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 px-4 py-2.5 text-xs font-semibold shadow-xl whitespace-nowrap">
+          <span>
+            Toca el mapa para fijar el {mapPickMode === 'origin' ? 'origen' : 'destino'}
+          </span>
+          {onCancelMapPick && (
+            <button
+              type="button"
+              onClick={onCancelMapPick}
+              className="underline font-bold"
+            >
+              Cancelar
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Compact legend on desktop bottom-left */}
       <div className="hidden lg:flex flex-col gap-1.5 absolute bottom-4 left-4 z-20 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-md px-3.5 py-2.5 shadow-sm text-xs text-neutral-700 dark:text-neutral-300">
-        <div className="flex items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 max-w-[360px]">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${SERVICE_BG_CLASS.cercanias}`} />
             Cercanías
+          </span>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${SERVICE_BG_CLASS.metro}`} />
+            Metro
+          </span>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${SERVICE_BG_CLASS.metro_ligero}`} />
+            Metro Ligero
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${SERVICE_BG_CLASS.media_distancia}`} />

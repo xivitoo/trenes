@@ -420,10 +420,13 @@ export function filterStationsAndLines(
 ): { stations: RailStation[]; lines: RailLine[] } {
   const lines = dataset.lines.filter((line) => {
     if (serviceFilter !== 'all' && line.service !== serviceFilter) return false;
-    if (nucleo !== 'Todos' && line.service === 'cercanias' && line.nucleo !== nucleo) {
-      return false;
-    }
-    if (nucleo !== 'Todos' && serviceFilter === 'cercanias' && line.nucleo !== nucleo) {
+    if (
+      nucleo !== 'Todos' &&
+      (line.service === 'cercanias' ||
+        line.service === 'metro' ||
+        line.service === 'metro_ligero') &&
+      line.nucleo !== nucleo
+    ) {
       return false;
     }
     return true;
@@ -434,11 +437,14 @@ export function filterStationsAndLines(
       return false;
     }
     if (nucleo !== 'Todos') {
-      if (serviceFilter === 'cercanias') {
+      if (
+        serviceFilter === 'cercanias' ||
+        serviceFilter === 'metro' ||
+        serviceFilter === 'metro_ligero'
+      ) {
         return station.nucleo === nucleo;
       }
       if (serviceFilter === 'all') {
-        // Show stations in selected nucleo OR major intermodal hubs if MD/AVE are also active
         return station.nucleo === nucleo || station.services.includes('alta_velocidad');
       }
     }

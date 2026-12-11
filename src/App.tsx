@@ -3,6 +3,7 @@ import {
   Compass,
   GitBranch,
   MapPin,
+  Route as RouteIcon,
   Search,
   Star,
   TrainFront,
@@ -19,6 +20,7 @@ import { LinesPanel } from './components/LinesPanel';
 import { MobileBottomSheet, type SheetSnap } from './components/MobileBottomSheet';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { RailMap } from './components/RailMap';
+import { RoutePlannerPanel } from './components/RoutePlannerPanel';
 import { ServiceBadge } from './components/ServiceBadge';
 import { StationDetailPanel } from './components/StationDetailPanel';
 import { TrainDetailPanel } from './components/TrainDetailPanel';
@@ -28,6 +30,8 @@ import { usePWAInstall } from './hooks/usePWAInstall';
 import { useTheme } from './hooks/useTheme';
 import { fetchRealtimeSnapshot } from './services/gtfsRealtime';
 import { loadStaticCatalog } from './services/idb';
+import { reverseGeocodeMadridPoint } from './services/madridPlaces';
+import { planMadridRoutes } from './services/routePlanner';
 import {
   filterAlerts,
   filterStationsAndLines,
@@ -40,8 +44,11 @@ import type {
   DetailView,
   Direction,
   FavoriteRoute,
+  MapPickMode,
+  RailStation,
   RealtimeSnapshot,
   RenfeStaticDataset,
+  RoutePoint,
   ServiceFilter,
 } from './types/rail';
 
@@ -96,6 +103,12 @@ export default function App() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lon: number } | null>(null);
   const [geolocating, setGeolocating] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
+
+  // Madrid door-to-door route planner ("Cómo llegar") state
+  const [routeOrigin, setRouteOrigin] = useState<RoutePoint | null>(null);
+  const [routeDestination, setRouteDestination] = useState<RoutePoint | null>(null);
+  const [mapPickMode, setMapPickMode] = useState<MapPickMode>('none');
+  const [selectedItineraryId, setSelectedItineraryId] = useState<string | null>(null);
 
   // Live clock tick for deterministic fallback updates every 20s
   const [clockTick, setClockTick] = useState<number>(() => Date.now());
@@ -231,6 +244,19 @@ export default function App() {
     return filterAlerts(realtime.alerts, dataset, selectedLineId, nucleo);
   }, [dataset, realtime, detailView, activeTrain, nucleo]);
 
+  const plannedItineraries = useMemo(() => {
+    if (!dataset || !routeOrigin || !routeDestination) return [];
+    return planMadridRoutes(dataset, routeOrigin, routeDestination, new Date(clockTick));
+  }, [dataset, routeOrigin, routeDestination, clockTick]);
+
+  const selectedItinerary = useMemo(() => {
+    if (plannedItineraries.length === 0) return null;
+    return (
+      plannedItineraries.find((it) => it.id === selectedItineraryId) ??
+      plannedItineraries[0]
+    );
+  }, [plannedItineraries, selectedItineraryId]);
+
   // Unified sidebar search autocomplete
   const sidebarSearchResults = useMemo(() => {
     if (!dataset) return null;
@@ -341,6 +367,7 @@ export default function App() {
     setActiveTab('explorar');
     setTripFromId(null);
     setTripToId(null);
+    setMapPickMode('none');
     setSidebarQuery('');
     setCenterTrigger((c) => c + 1);
   }, []);
@@ -348,10 +375,98 @@ export default function App() {
   const handleSwitchTab = useCallback((tab: ActiveTab) => {
     setActiveTab(tab);
     setDetailView({ type: 'none' });
+    setMapPickMode('none');
     if (window.innerWidth < 1024) {
       setMobileSnap((prev) => (prev === 'min' ? 'mid' : prev));
     }
   }, []);
+
+  const handleUseGpsForRoute = useCallback((target: 'origin' | 'destination') => {
+    if (!navigator.geolocation) {
+      setGeoError('Tu navegador no admite geolocalización.');
+      return;
+    }
+    setGeolocating(true);
+    setGeoError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        setUserLocation(coords);
+        setGeolocating(false);
+        const point: RoutePoint = {
+          label: 'Mi ubicación actual',
+          subtitle: `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`,
+          lat: coords.lat,
+          lon: coords.lon,
+          source: 'gps',
+        };
+        if (target === 'origin') setRouteOrigin(point);
+        else setRouteDestination(point);
+        setSelectedItineraryId(null);
+      },
+      () => {
+        setGeoError('No pudimos obtener tu ubicación. Revisa los permisos del navegador.');
+        setGeolocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }, []);
+
+  const handleStartMapPick = useCallback((mode: Exclude<MapPickMode, 'none'>) => {
+    setMapPickMode(mode);
+    if (window.innerWidth < 1024) {
+      setMobileSnap('min');
+    }
+  }, []);
+
+  const handlePickMapPoint = useCallback(
+    (lat: number, lon: number, station?: RailStation) => {
+      if (mapPickMode === 'none') return;
+      const target = mapPickMode;
+      const initialPoint: RoutePoint = station
+        ? {
+            label: station.name,
+            subtitle: `Estación · ${station.code}`,
+            lat: station.lat,
+            lon: station.lon,
+            stationId: station.id,
+            source: 'station',
+          }
+        : {
+            label: `Punto del mapa (${lat.toFixed(4)}, ${lon.toFixed(4)})`,
+            subtitle: 'Madrid',
+            lat,
+            lon,
+            source: 'map',
+          };
+
+      if (target === 'origin') setRouteOrigin(initialPoint);
+      else setRouteDestination(initialPoint);
+
+      setSelectedItineraryId(null);
+      setMapPickMode('none');
+      if (window.innerWidth < 1024) {
+        setMobileSnap('mid');
+      }
+
+      if (!station) {
+        void reverseGeocodeMadridPoint(lat, lon).then((addr) => {
+          if (!addr) return;
+          const refined: RoutePoint = { ...initialPoint, label: addr };
+          if (target === 'origin') {
+            setRouteOrigin((prev) =>
+              prev && prev.lat === lat && prev.lon === lon ? refined : prev
+            );
+          } else {
+            setRouteDestination((prev) =>
+              prev && prev.lat === lat && prev.lon === lon ? refined : prev
+            );
+          }
+        });
+      }
+    },
+    [mapPickMode]
+  );
 
   const mobileSheetBottomPadding = useMemo(() => {
     if (typeof window === 'undefined') return 64;
@@ -379,6 +494,15 @@ export default function App() {
     if (activeTab === 'lineas') {
       return { title: 'Líneas y corredores', meta: `${visibleLines.length} líneas` };
     }
+    if (activeTab === 'rutas') {
+      return {
+        title: 'Cómo llegar · Madrid',
+        meta:
+          plannedItineraries.length > 0
+            ? `${plannedItineraries[0].totalMin} min`
+            : 'Puerta a puerta',
+      };
+    }
     if (activeTab === 'favoritos') {
       return {
         title: 'Favoritos',
@@ -391,6 +515,7 @@ export default function App() {
     activeLine,
     activeTrain,
     activeTab,
+    plannedItineraries,
     visibleLines.length,
     visibleStations.length,
     favoriteStations.length,
@@ -479,6 +604,35 @@ export default function App() {
     />
   ) : activeTab === 'lineas' ? (
     <LinesPanel lines={visibleLines} onSelectLine={handleSelectLine} />
+  ) : activeTab === 'rutas' ? (
+    <RoutePlannerPanel
+      dataset={dataset}
+      origin={routeOrigin}
+      destination={routeDestination}
+      mapPickMode={mapPickMode}
+      itineraries={plannedItineraries}
+      selectedItineraryId={selectedItinerary?.id ?? null}
+      geolocating={geolocating}
+      onChangeOrigin={(pt) => {
+        setRouteOrigin(pt);
+        setSelectedItineraryId(null);
+      }}
+      onChangeDestination={(pt) => {
+        setRouteDestination(pt);
+        setSelectedItineraryId(null);
+      }}
+      onSwapPoints={() => {
+        setRouteOrigin(routeDestination);
+        setRouteDestination(routeOrigin);
+        setSelectedItineraryId(null);
+      }}
+      onStartMapPick={handleStartMapPick}
+      onCancelMapPick={() => setMapPickMode('none')}
+      onUseGpsForOrigin={() => handleUseGpsForRoute('origin')}
+      onUseGpsForDestination={() => handleUseGpsForRoute('destination')}
+      onSelectItinerary={setSelectedItineraryId}
+      onSelectStation={handleSelectStation}
+    />
   ) : (
     <FavoritesPanel
       dataset={dataset}
@@ -615,15 +769,16 @@ export default function App() {
         {/* 3. Scrollable Central Body */}
         <div className="flex-1 overflow-y-auto native-scroll">{panelBody}</div>
 
-        {/* 4. Fixed 3-Tab Bar */}
+        {/* 4. Fixed 4-Tab Bar */}
         <nav
           aria-label="Navegación principal"
-          className="grid grid-cols-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] p-1.5 gap-1 shrink-0"
+          className="grid grid-cols-4 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] p-1.5 gap-1 shrink-0"
         >
           {(
             [
               { id: 'explorar', label: 'Explorar', icon: Compass },
               { id: 'lineas', label: 'Líneas', icon: GitBranch },
+              { id: 'rutas', label: 'Cómo llegar', icon: RouteIcon },
               { id: 'favoritos', label: 'Favoritos', icon: Star },
             ] as const
           ).map((tab) => {
@@ -634,7 +789,7 @@ export default function App() {
                 key={tab.id}
                 type="button"
                 onClick={() => handleSwitchTab(tab.id)}
-                className={`min-h-[46px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition active:scale-[0.98] ${
+                className={`min-h-[46px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold transition active:scale-[0.98] whitespace-nowrap ${
                   active
                     ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
                     : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
@@ -708,6 +863,7 @@ export default function App() {
 
         <RailMap
           theme={theme}
+          serviceFilter={serviceFilter}
           visibleStations={visibleStations}
           allStations={dataset?.stations ?? []}
           activeLine={activeLine}
@@ -720,9 +876,16 @@ export default function App() {
           userLocation={userLocation}
           mobileSheetBottomPadding={mobileSheetBottomPadding}
           centerTrigger={centerTrigger}
+          isRouteMode={activeTab === 'rutas'}
+          mapPickMode={mapPickMode}
+          plannedOrigin={routeOrigin}
+          plannedDestination={routeDestination}
+          selectedItinerary={selectedItinerary}
           onSelectStation={handleSelectStation}
           onSelectLineStation={handleSelectLineMapStation}
           onSelectTrain={handleSelectTrain}
+          onPickMapPoint={handlePickMapPoint}
+          onCancelMapPick={() => setMapPickMode('none')}
         />
       </main>
 
@@ -742,15 +905,16 @@ export default function App() {
         </div>
       </MobileBottomSheet>
 
-      {/* Mobile Fixed 3-Tab Bottom Bar */}
+      {/* Mobile Fixed 4-Tab Bottom Bar */}
       <nav
         aria-label="Navegación móvil"
-        className="lg:hidden fixed inset-x-0 bottom-0 z-40 h-[calc(64px+env(safe-area-inset-bottom,0px))] pb-safe grid grid-cols-3 border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl px-1.5 py-1 gap-1"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-40 h-[calc(64px+env(safe-area-inset-bottom,0px))] pb-safe grid grid-cols-4 border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl px-1.5 py-1 gap-1"
       >
         {(
           [
             { id: 'explorar', label: 'Explorar', icon: Compass },
             { id: 'lineas', label: 'Líneas', icon: GitBranch },
+            { id: 'rutas', label: 'Cómo llegar', icon: RouteIcon },
             { id: 'favoritos', label: 'Favoritos', icon: Star },
           ] as const
         ).map((tab) => {
@@ -761,7 +925,7 @@ export default function App() {
               key={tab.id}
               type="button"
               onClick={() => handleSwitchTab(tab.id)}
-              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition active:scale-[0.98] ${
+              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold transition active:scale-[0.98] whitespace-nowrap ${
                 active
                   ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
                   : 'text-neutral-600 dark:text-neutral-400'

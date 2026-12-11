@@ -4,18 +4,24 @@ export const SERVICE_COLORS: Record<ServiceType, string> = {
   cercanias: '#C74E4E',
   media_distancia: '#62C74E',
   alta_velocidad: '#4E8DC7',
+  metro: '#8F5EC7',
+  metro_ligero: '#C78E4E',
 };
 
 export const SERVICE_BG_CLASS: Record<ServiceType, string> = {
   cercanias: 'bg-[#C74E4E]',
   media_distancia: 'bg-[#62C74E]',
   alta_velocidad: 'bg-[#4E8DC7]',
+  metro: 'bg-[#8F5EC7]',
+  metro_ligero: 'bg-[#C78E4E]',
 };
 
 export const SERVICE_LABELS: Record<ServiceType, string> = {
   cercanias: 'Cercanías',
   media_distancia: 'Media Distancia',
   alta_velocidad: 'AVE / LD',
+  metro: 'Metro Madrid',
+  metro_ligero: 'Metro Ligero',
 };
 
 export const NUCLEOS_CERCANIAS: CercaniasNucleo[] = [

@@ -7,13 +7,15 @@ import {
   Share2,
   Star,
 } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type {
+  MetroLiveStationResult,
   RailLine,
   RailStation,
   RealtimeSnapshot,
   RenfeStaticDataset,
 } from '../types/rail';
+import { fetchMetroLiveDepartures, resolveMetroWebId } from '../services/metroRealtime';
 import { getStationDepartures } from '../services/scheduleEngine';
 import { formatClockTime, SERVICE_LABELS } from '../utils/geo';
 import { ServiceBadge } from './ServiceBadge';
@@ -44,6 +46,51 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
   onSelectLine,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [metroLive, setMetroLive] = useState<MetroLiveStationResult | null>(null);
+  const [loadingMetro, setLoadingMetro] = useState(false);
+
+  const hasMetro = station.services.includes('metro');
+  const isMetroLigeroOnly =
+    station.services.includes('metro_ligero') &&
+    !station.services.includes('metro') &&
+    !station.services.includes('cercanias');
+
+  const loadMetro = useCallback(async () => {
+    if (!hasMetro) {
+      setMetroLive(null);
+      return;
+    }
+    setLoadingMetro(true);
+    try {
+      const webId = await resolveMetroWebId(station.name, station.metroWebId);
+      if (!webId) {
+        setMetroLive(null);
+        return;
+      }
+      const res = await fetchMetroLiveDepartures(webId);
+      setMetroLive(res);
+    } finally {
+      setLoadingMetro(false);
+    }
+  }, [hasMetro, station.name, station.metroWebId]);
+
+  useEffect(() => {
+    void loadMetro();
+    if (!hasMetro) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadMetro();
+      }
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, [loadMetro, hasMetro]);
+
+  const handleManualRefresh = () => {
+    onRefreshRealtime();
+    if (hasMetro) {
+      void loadMetro();
+    }
+  };
 
   const departures = useMemo(
     () => getStationDepartures(dataset, station.id, realtime, new Date(), 18),
@@ -56,7 +103,7 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
   );
 
   const shareUrl = `https://xiviot.com/trenes?estacion=${encodeURIComponent(station.id)}`;
-  const shareText = `Salidas y horarios en tiempo real desde ${station.name} en Trenes by XivIoT: ${shareUrl}`;
+  const shareText = `Salidas y horarios desde ${station.name} en Trenes by XivIoT: ${shareUrl}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   const handleNativeShare = async () => {
@@ -81,9 +128,13 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
     }
   };
 
-  const lastUpdateStr = realtime?.fetchedAt
+  const lastUpdateStr = metroLive?.lastUpdate
+    ? metroLive.lastUpdate
+    : realtime?.fetchedAt
     ? formatClockTime(new Date(realtime.fetchedAt))
     : formatClockTime(new Date());
+
+  const isAnyLive = Boolean(realtime?.isLive || (metroLive && metroLive.trains.length > 0));
 
   return (
     <div className="flex flex-col">
@@ -157,26 +208,97 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
             <Clock className="h-3.5 w-3.5" strokeWidth={2} />
             <span className="font-mono-num">Actualizado {lastUpdateStr}</span>
             <span aria-hidden="true">·</span>
-            <span>{realtime?.isLive ? 'Tiempo real' : 'Horario programado'}</span>
+            <span>
+              {isMetroLigeroOnly
+                ? 'Horario programado'
+                : isAnyLive
+                ? 'Tiempo real'
+                : 'Horario programado'}
+            </span>
           </div>
           <button
             type="button"
-            onClick={onRefreshRealtime}
-            disabled={refreshing}
+            onClick={handleManualRefresh}
+            disabled={refreshing || loadingMetro}
             aria-label="Actualizar salidas"
             className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] transition disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} strokeWidth={2} />
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${refreshing || loadingMetro ? 'animate-spin' : ''}`}
+              strokeWidth={2}
+            />
             <span>Actualizar</span>
           </button>
         </div>
       </div>
 
-      {/* Departures */}
+      {/* Live Metro de Madrid Section (when proxy responds for Metro stations) */}
+      {hasMetro && metroLive && metroLive.trains.length > 0 && (
+        <section className="border-b border-neutral-200 dark:border-neutral-800">
+          <div className="px-4 py-2.5 bg-neutral-50 dark:bg-[#1c1c1c] border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+            <h2 className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              Metro de Madrid · Tiempo real
+            </h2>
+            {metroLive.lastUpdate && (
+              <span className="font-mono-num text-[11px] text-neutral-500 dark:text-neutral-400">
+                {metroLive.lastUpdate}
+              </span>
+            )}
+          </div>
+
+          <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+            {metroLive.trains.map((tr, idx) => {
+              const isImminent = tr.minutes !== null && tr.minutes <= 2;
+              return (
+                <div
+                  key={`${tr.lineCode}-${tr.destination}-${tr.order}-${idx}`}
+                  className="px-4 py-3 min-h-[56px] flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <ServiceBadge service="metro" code={tr.lineCode} compact />
+                      <span className="text-sm font-semibold text-neutral-950 dark:text-white truncate">
+                        {tr.destination}
+                      </span>
+                    </div>
+                    <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                      <span className="font-mono-num">{tr.order}º tren</span>
+                      <span aria-hidden="true"> · </span>
+                      <span>Tiempo real</span>
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 text-right">
+                    {tr.minutes !== null ? (
+                      isImminent ? (
+                        <span className="font-mono-num text-[11px] font-bold px-2 py-1 rounded bg-neutral-900 dark:bg-white text-white dark:text-neutral-950">
+                          {tr.minutes === 0 ? 'En andén' : `${tr.minutes} min`}
+                        </span>
+                      ) : (
+                        <span className="font-mono-num text-sm font-bold text-neutral-950 dark:text-white">
+                          {tr.minutes} min
+                        </span>
+                      )
+                    ) : (
+                      <span className="font-mono-num text-xs text-neutral-600 dark:text-neutral-300">
+                        {tr.rawText}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Scheduled / GTFS-RT Departures (Renfe, fallback Metro, and Metro Ligero theoretical) */}
       <section className="border-b border-neutral-200 dark:border-neutral-800">
         <div className="px-4 py-2.5 bg-neutral-50 dark:bg-[#1c1c1c] border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
           <h2 className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            Próximas salidas
+            {metroLive && metroLive.trains.length > 0
+              ? 'Otras salidas y horario teórico'
+              : 'Próximas salidas'}
           </h2>
           <span className="font-mono-num text-[11px] text-neutral-500 dark:text-neutral-400">
             {departures.length} trenes
@@ -191,6 +313,7 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
           <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
             {departures.map((dep) => {
               const hasDelay = dep.delayMinutes > 0;
+              const isTheoreticalOnly = dep.service === 'metro_ligero' || !dep.isRealtime;
               return (
                 <button
                   key={dep.tripId}
@@ -216,7 +339,7 @@ export const StationDetailPanel: React.FC<StationDetailPanelProps> = ({
                         </>
                       )}
                       <span aria-hidden="true">·</span>
-                      <span>{dep.isRealtime ? 'Tiempo real' : 'Horario programado'}</span>
+                      <span>{isTheoreticalOnly ? 'Horario programado' : 'Tiempo real'}</span>
                     </div>
                   </div>
 

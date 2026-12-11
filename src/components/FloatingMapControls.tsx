@@ -33,6 +33,8 @@ interface FloatingMapControlsProps {
 const SERVICE_TABS: Array<{ id: ServiceFilter; label: string }> = [
   { id: 'all', label: 'Todos' },
   { id: 'cercanias', label: 'Cercanías' },
+  { id: 'metro', label: 'Metro' },
+  { id: 'metro_ligero', label: 'Metro Ligero' },
   { id: 'media_distancia', label: 'Media Distancia' },
   { id: 'alta_velocidad', label: 'AVE / LD' },
 ];

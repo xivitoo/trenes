@@ -21,6 +21,7 @@ export default defineConfig(() => {
           'apple-touch-icon.png',
           'logo-nav.png',
           'data/renfe-static.json',
+          'data/metro-web-ids.json',
         ],
         manifest: {
           id: normalizedBase,
@@ -62,7 +63,7 @@ export default defineConfig(() => {
             '**/logo.jpeg',
             '**/assets/aistudio/**',
           ],
-          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
           runtimeCaching: [
             {
               urlPattern: /\/data\/renfe-static\.json$/i,

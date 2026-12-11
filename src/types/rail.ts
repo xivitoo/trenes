@@ -1,4 +1,9 @@
-export type ServiceType = 'cercanias' | 'media_distancia' | 'alta_velocidad';
+export type ServiceType =
+  | 'cercanias'
+  | 'media_distancia'
+  | 'alta_velocidad'
+  | 'metro'
+  | 'metro_ligero';
 
 export type ServiceFilter = 'all' | ServiceType;
 
@@ -27,6 +32,24 @@ export interface RailStation {
   lat: number;
   lon: number;
   services: ServiceType[];
+  metroWebId?: string;
+}
+
+export interface MetroLiveTrain {
+  lineCode: string;
+  destination: string;
+  minutes: number | null;
+  rawText: string;
+  order: number;
+}
+
+export interface MetroLiveStationResult {
+  webId: string;
+  title?: string;
+  lastUpdate?: string;
+  fetchedAt: number;
+  isLive: boolean;
+  trains: MetroLiveTrain[];
 }
 
 export interface StopOffset {
@@ -203,10 +226,65 @@ export interface FavoriteRoute {
   createdAt: number;
 }
 
-export type ActiveTab = 'explorar' | 'lineas' | 'favoritos';
+export type ActiveTab = 'explorar' | 'lineas' | 'rutas' | 'favoritos';
 
 export type DetailView =
   | { type: 'none' }
   | { type: 'station'; stationId: string }
   | { type: 'line'; lineId: string }
   | { type: 'train'; tripId: string };
+
+export type MapPickMode = 'none' | 'origin' | 'destination';
+
+export interface RoutePoint {
+  label: string;
+  subtitle?: string;
+  lat: number;
+  lon: number;
+  stationId?: string;
+  source: 'station' | 'address' | 'gps' | 'map';
+}
+
+export interface RouteWalkLeg {
+  type: 'walk';
+  fromLabel: string;
+  toLabel: string;
+  fromCoords: [number, number];
+  toCoords: [number, number];
+  distanceMeters: number;
+  durationMin: number;
+}
+
+export interface RouteTransitLeg {
+  type: 'transit';
+  lineId: string;
+  lineCode: string;
+  lineName: string;
+  service: 'cercanias' | 'metro' | 'metro_ligero';
+  direction: Direction;
+  directionLabel: string;
+  isCircular: boolean;
+  boardStationId: string;
+  boardStationName: string;
+  alightStationId: string;
+  alightStationName: string;
+  intermediateStops: string[];
+  stopCount: number;
+  distanceMeters: number;
+  waitMin: number;
+  rideMin: number;
+  durationMin: number;
+  pathCoords: [number, number][];
+}
+
+export type RouteLeg = RouteWalkLeg | RouteTransitLeg;
+
+export interface PlannedItinerary {
+  id: string;
+  badge: 'Más rápida' | 'Directa' | 'Combinada' | 'Alternativa';
+  totalMin: number;
+  walkMin: number;
+  walkMeters: number;
+  transfers: number;
+  legs: RouteLeg[];
+}

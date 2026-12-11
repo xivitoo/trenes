@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Ejecución mensual automática el día 1 de cada mes a las 04:00 UTC
+    - cron: '0 4 1 * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,6 +33,31 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Update Metro de Madrid station web IDs
+        run: |
+          node scripts/update-metro-web-ids.mjs || echo "::warning::Metro web IDs scrape skipped (WAF/network); keeping existing public/data/metro-web-ids.json"
+
+      - name: Sync NAP GTFS (Metro, Metro Ligero, Cercanías y MD/LD/AVE) and web IDs
+        env:
+          NAP_API_KEY: ${{ secrets.NAP_API_KEY }}
+        run: |
+          if [ -n "$NAP_API_KEY" ]; then
+            node scripts/import-nap-gtfs.mjs || echo "::warning::NAP GTFS sync failed; using bundled dataset"
+          else
+            node scripts/import-nap-gtfs.mjs --sync-web-ids
+          fi
+
+      - name: Persist monthly data updates to repository
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          if ! git diff --quiet public/data/metro-web-ids.json public/data/renfe-static.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/metro-web-ids.json public/data/renfe-static.json
+            git commit -m "chore(data): actualización automática mensual de estaciones y GTFS"
+            git push || echo "::warning::No se pudo hacer push al repositorio; los datos actualizados siguen incluidos en el deploy"
+          fi
+
       - name: Typecheck
         run: bun run lint
 
@@ -37,6 +65,7 @@ jobs:
         env:
           VITE_CARTO_API_KEY: ${{ secrets.VITE_CARTO_API_KEY || secrets.CARTO_API_KEY || secrets.CARTODB_API_KEY }}
           VITE_RENFE_PROXY_URL: ${{ secrets.VITE_RENFE_PROXY_URL || secrets.RENFE_PROXY_URL }}
+          VITE_METRO_PROXY_URL: ${{ secrets.VITE_METRO_PROXY_URL || secrets.METRO_PROXY_URL }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/trenes/' }}
         run: bun run build
 
